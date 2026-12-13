@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="theme-color" content="#042C53">
+  <link rel="apple-touch-icon" href="{{ 'assets/icons/icon-192.png' | url }}">
+{% endblock %}
+{% block content %}
+  {{ super() }}
+  {% if page and not page.is_homepage %}
+  <div class="baoloi">
+    <a class="md-button" href="{{ config.repo_url }}/issues/new?title={{ ('Báo lỗi: ' ~ page.title) | urlencode }}&body={{ ('Trang: ' ~ page.url ~ '\n\nMô tả lỗi (đoạn nào, sai gì, nguồn đúng là gì):\n') | urlencode }}" target="_blank" rel="noopener">Báo lỗi bài này</a>
+  </div>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('{{ 'sw.js' | url }}')}</script>
+{% endblock %}

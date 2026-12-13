@@ -1,0 +1,65 @@
+site_name: Cẩm nang Truyền nhiễm & Chống độc
+site_description: Bản dịch tiếng Việt tài liệu Truyền nhiễm và Chống độc
+site_url: https://hoanganvc0001-art.github.io/cam-nang-truyen-nhiem-chong-doc/
+repo_url: https://github.com/hoanganvc0001-art/cam-nang-truyen-nhiem-chong-doc
+repo_name: Báo lỗi / góp ý
+edit_uri: ""
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: vi
+  font:
+    text: Be Vietnam Pro
+    code: Roboto Mono
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  icon:
+    logo: material/book-open-page-variant
+  favicon: assets/icons/icon-192.png
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.instant
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.tooltips
+
+plugins:
+  - search:
+      lang: vi
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - assets/css/byt.css
+extra_javascript:
+  - assets/js/app.js
+
+extra:
+  generator: false
+
+nav:
+  - Trang chủ: index.md
+  - Truyền nhiễm:
+      - truyen-nhiem/index.md
+      - Nhiễm khuẩn huyết (mẫu): truyen-nhiem/nhiem-khuan-huyet.md
+  - Chống độc:
+      - chong-doc/index.md
+      - Tiếp cận ngộ độc (mẫu): chong-doc/tiep-can-ngo-doc.md
+  - Hướng dẫn cập nhật: huong-dan.md
