@@ -13,12 +13,24 @@ import re
 import subprocess
 
 import markdown as md_lib
+from mkdocs.exceptions import PluginError
+from mkdocs.plugins import event_priority
 from mkdocs.utils import get_relative_url
 
 log = logging.getLogger("mkdocs.hooks.jsp")
 
 MUC_BAI = ("truyen-nhiem/", "chong-doc/")
 BAI = {}  # src_uri -> thông tin để sinh PDF
+
+
+@event_priority(100)
+def on_config(config, **kw):
+    # Đặt mật khẩu từ biến môi trường dưới dạng chuỗi (YAML !ENV đọc "221..." thành số)
+    mk = os.environ.get("SITE_PASSWORD", "")
+    if not mk:
+        raise PluginError("Chưa có SITE_PASSWORD: dừng để không xuất bản bài chưa khoá")
+    config.plugins["encryptcontent"].config["global_password"] = str(mk)
+    return config
 
 
 def la_bai(page):

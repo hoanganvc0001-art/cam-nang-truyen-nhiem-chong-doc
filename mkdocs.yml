@@ -33,7 +33,7 @@ plugins:
   # Khoá toàn bộ nội dung bằng mật khẩu (AES-256, giải mã trong trình duyệt).
   # Mật khẩu lấy từ GitHub Secret SITE_PASSWORD; thiếu secret thì build dừng để không lộ bài.
   - encryptcontent:
-      global_password: !ENV [SITE_PASSWORD]
+      global_password: "thay-boi-hook"  # hooks/jsp.py thay bằng secret SITE_PASSWORD (giữ được mật khẩu toàn số)
       search_index: encrypted
       threshold_warning_min_entropy: 0
       remember_password: true
