@@ -19,6 +19,19 @@ Web app MkDocs Material (theme "Phác đồ BYT"), bản dịch tiếng Việt t
 - Thuật ngữ: giữ tên thuốc theo INN; lần đầu ghi thuật ngữ Anh trong ngoặc.
 - PDF dài: đọc toàn bộ file (download_file_content), không chỉ 80 trang đầu.
 
+## Nội dung: giữ nguyên gốc
+- Chỉ dịch, không viết lại, không tự tìm hay bổ sung kiến thức ngoài file bác sĩ đã upload.
+- Hình, sơ đồ, lưu đồ, bảng dạng ảnh: giữ nguyên ảnh gốc (trích từ PDF bằng PyMuPDF/pdfimages), lưu `docs/<mục>/img/<ten-bai>-<so>.png`, chú thích dịch bên dưới kèm `(tr. x)`.
+- Trích nguồn đầy đủ ở `nguon-bai`: tác giả/tổ chức, tên tài liệu, phiên bản, năm, link gốc (nếu có), file Drive.
+
+## Thanh bên "Tài liệu tham khảo"
+- Mỗi mục (Truyền nhiễm, Chống độc) có nhóm `Tài liệu tham khảo` trong `nav`, chỉ liệt kê bài dịch từ file đã có trong Drive. Không tạo bài trống/bài chờ.
+- Chưa có bài nào thì không thêm nhóm. Bài mẫu để tham khảo cấu trúc nằm ở `mau/` (không xuất bản).
+
+## Nhận diện JSP (hooks/jsp.py)
+- Hook tự chèn nút "Mã QR / PDF" sau tiêu đề, dòng "Biên soạn: JSP · Cập nhật <ngày commit cuối>" cuối bài, và sinh PDF (WeasyPrint) vào `pdf/<hash>.pdf` (hash theo mật khẩu, chỉ ai mở khoá mới thấy link). Không chèn tay các phần này.
+- Con dấu: `docs/assets/xuat/jsp-chu-ky.svg`. Không thêm trang Giới thiệu, LICENSE hay giấy phép CC.
+
 ## Cấu trúc một bài
 1. `# Tiêu đề`, huy hiệu (`bd-dd` đầy đủ / `bd-tt` tóm tắt, `bd-cb` chờ duyệt → `bd-kt` khi bác sĩ duyệt, `bd-cu` hết hiệu lực)
 2. `!!! tomtat "Tóm tắt 30 giây"`

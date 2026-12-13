@@ -5,7 +5,7 @@
 <div class="muiten"></div>
 <div class="buoc" markdown>Nhắn Claude trong project: “Có tài liệu mới”</div>
 <div class="muiten"></div>
-<div class="buoc" markdown>Claude dịch nguyên văn, giữ nguyên số liệu và liều, ghi số trang, mở Pull Request</div>
+<div class="buoc" markdown>Claude dịch nguyên văn, giữ nguyên hình/sơ đồ gốc, số liệu, liều, ghi số trang và nguồn, mở Pull Request</div>
 <div class="muiten"></div>
 <div class="buoc canhbao" markdown>Bác sĩ đọc và duyệt (bấm Merge trên GitHub hoặc nhắn “duyệt”)</div>
 <div class="muiten"></div>

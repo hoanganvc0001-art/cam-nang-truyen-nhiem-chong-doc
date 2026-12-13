@@ -23,17 +23,13 @@ hide:
 </div>
 
 <div class="the-luoi">
-<a class="the" data-loc="tn dd" href="truyen-nhiem/nhiem-khuan-huyet/"><span class="ten">Nhiễm khuẩn huyết và sốc nhiễm khuẩn</span><span class="phu">Truyền nhiễm · Hội chứng nhiễm trùng</span><span class="bd bd-dd">đầy đủ</span><span class="bd bd-cb">chờ duyệt</span><span class="nguon">Nguồn: tài liệu mẫu · 13/12/2026</span></a>
-<a class="the" data-loc="cd tt" href="chong-doc/tiep-can-ngo-doc/"><span class="ten">Tiếp cận ban đầu bệnh nhân ngộ độc</span><span class="phu">Chống độc · Tiếp cận chung</span><span class="bd bd-tt">tóm tắt</span><span class="bd bd-cb">chờ duyệt</span><span class="nguon">Nguồn: tài liệu mẫu · 13/12/2026</span></a>
+<!-- Thẻ bài: thêm khi có bài dịch từ tài liệu đã upload -->
 </div>
-<p class="trong">Không thấy bài phù hợp.</p>
+<p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
 ## Mới cập nhật
 
 <ul class="moi">
-<li><a href="truyen-nhiem/nhiem-khuan-huyet/">Nhiễm khuẩn huyết và sốc nhiễm khuẩn</a> <small>· 13/12/2026 · bài mẫu</small></li>
-<li><a href="chong-doc/tiep-can-ngo-doc/">Tiếp cận ban đầu bệnh nhân ngộ độc</a> <small>· 13/12/2026 · bài mẫu</small></li>
+<!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
 </ul>
 
-!!! canhbao "Bản mẫu"
-    Hai bài hiện có chỉ để xem giao diện, chưa dịch từ tài liệu thật. Không dùng cho lâm sàng.

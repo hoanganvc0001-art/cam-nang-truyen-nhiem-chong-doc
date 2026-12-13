@@ -63,18 +63,22 @@ markdown_extensions:
 extra_css:
   - assets/css/byt.css
 extra_javascript:
+  - assets/vendor/qrcode.js
   - assets/js/app.js
 
 extra:
   generator: false
   issues_url: https://github.com/hoanganvc0001-art/cam-nang-truyen-nhiem-chong-doc/issues/new
 
+hooks:
+  - hooks/jsp.py
+
+# Thanh bên: mỗi mục có nhóm "Tài liệu tham khảo", chỉ liệt kê bài dịch từ file bác sĩ đã upload.
+# Chưa có bài thì chưa thêm nhóm (MkDocs không cho nhóm rỗng).
 nav:
   - Trang chủ: index.md
   - Truyền nhiễm:
       - truyen-nhiem/index.md
-      - Nhiễm khuẩn huyết (mẫu): truyen-nhiem/nhiem-khuan-huyet.md
   - Chống độc:
       - chong-doc/index.md
-      - Tiếp cận ngộ độc (mẫu): chong-doc/tiep-can-ngo-doc.md
   - Hướng dẫn cập nhật: huong-dan.md

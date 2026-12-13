@@ -15,10 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # lấy ngày commit cuối của từng bài
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "mkdocs-material==9.*" "mkdocs-encryptcontent-plugin==3.*"
+      - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+      - run: pip install "mkdocs-material==9.*" "mkdocs-encryptcontent-plugin==3.*" "weasyprint>=62"
       - name: Kiểm tra đã có mật khẩu
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}

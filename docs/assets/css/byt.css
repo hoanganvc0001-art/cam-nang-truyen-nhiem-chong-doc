@@ -100,3 +100,24 @@
 }
 .md-typeset table:not([class]){border:1px solid var(--line);border-radius:10px;box-shadow:none}
 .md-typeset table:not([class]) th{background:var(--bg);color:var(--navy)}
+
+/* Tên bài + nút Mã QR / PDF cùng dòng */
+.md-typeset h1.co-nut{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.md-typeset .nut-qr{flex:none;font:inherit;font-size:.7rem;font-weight:600;min-height:40px;padding:0 .9rem;border-radius:10px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;margin-top:.2rem}
+.md-typeset .nut-qr:hover{background:var(--blue);color:#fff}
+.qr-nen{position:fixed;inset:0;z-index:10;background:rgba(4,44,83,.55);display:grid;place-items:center;padding:1rem}
+.qr-the{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2rem;width:min(100%,340px);text-align:center;color:var(--navy)}
+.qr-dau{position:absolute;top:.8rem;left:.8rem;width:40px;height:40px}
+.qr-ten{display:block;font-weight:600;font-size:.85rem;margin:2.6rem 0 .6rem}
+.qr-ma canvas{width:220px;height:220px}
+.qr-phu{font-size:.68rem;color:var(--blue);margin:.2rem 0 .8rem}
+.qr-nut{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.qr-nut .md-button{margin:0;font-size:.7rem}
+
+/* Biên soạn cuối bài + chân trang */
+.md-typeset .bien-soan{font-size:.76rem;color:#555;border-top:1px solid #e3e3e3;padding-top:.6rem;margin-top:1.4rem}
+.jsp-chan{display:flex;align-items:center;gap:.6rem}
+.jsp-chan img{width:28px;height:28px}
+.jsp-chan b{font-weight:600;color:#fff}
+.jsp-bq{font-size:.68rem;color:#b9c6d4;margin:.2rem 0 0}
+@media (max-width:45em){.md-typeset .nut-qr{width:100%}}

@@ -1,0 +1,141 @@
+"""Nhận diện "Made by JSP": nút Mã QR / PDF, dòng Biên soạn, PDF từng bài (WeasyPrint).
+
+Chạy trong MkDocs (khai báo ở `hooks:` của mkdocs.yml). Các phần chèn vào markdown nằm
+trong nội dung bài nên cũng được mã hoá bởi encryptcontent.
+"""
+import base64
+import datetime
+import hashlib
+import html
+import logging
+import os
+import re
+import subprocess
+
+import markdown as md_lib
+from mkdocs.utils import get_relative_url
+
+log = logging.getLogger("mkdocs.hooks.jsp")
+
+MUC_BAI = ("truyen-nhiem/", "chong-doc/")
+BAI = {}  # src_uri -> thông tin để sinh PDF
+
+
+def la_bai(page):
+    src = page.file.src_uri
+    return src.startswith(MUC_BAI) and not src.endswith("index.md")
+
+
+def ten_pdf(src_uri):
+    # Tên file khó đoán: phụ thuộc mật khẩu, nên chỉ ai đã mở khoá bài mới thấy link
+    muoi = os.environ.get("SITE_PASSWORD", "")
+    return "pdf/" + hashlib.sha256((muoi + "|" + src_uri).encode()).hexdigest()[:20] + ".pdf"
+
+
+def ngay_cap_nhat(duong_dan):
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", duong_dan],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        if out:
+            return datetime.date.fromisoformat(out)
+    except Exception:
+        pass
+    return datetime.date.today()
+
+
+def on_page_markdown(markdown, page, config, files, **kw):
+    if not la_bai(page):
+        return markdown
+    src = page.file.src_uri
+    pdf = ten_pdf(src)
+    ngay = ngay_cap_nhat(page.file.abs_src_path)
+    ngay_vn = ngay.strftime("%d/%m/%Y")
+    tieu_de = page.title or ""
+    m = re.search(r"^# +(.+)$", markdown, flags=re.M)
+    if m:
+        tieu_de = m.group(1).strip()
+    BAI[src] = {"tieu_de": tieu_de, "md": markdown, "ngay": ngay_vn, "pdf": pdf,
+                "thu_muc": os.path.dirname(page.file.abs_src_path)}
+    nut = ('\n\n<button class="nut-qr" type="button" data-pdf="{}" data-ten="{}">Mã QR / PDF</button>\n\n'
+           .format(html.escape(get_relative_url(pdf, page.url)), html.escape(tieu_de)))
+    if m:
+        markdown = markdown[:m.end()] + nut + markdown[m.end():]
+    else:
+        markdown = nut + markdown
+    return markdown + '\n\n<p class="bien-soan">Biên soạn: JSP · Cập nhật {}</p>\n'.format(ngay_vn)
+
+
+CSS_PDF = """
+@page {
+  size: A4; font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; margin: 18mm 16mm 20mm 16mm;
+  @bottom-left { content: element(chantrai); vertical-align: middle; }
+  @bottom-center { font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; content: "__TEN__"; font-size: 8pt; color: #555; }
+  @bottom-right { font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; content: "Trang " counter(page) "/" counter(pages); font-size: 8pt; color: #555; }
+}
+body { font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.55; color: #0C447C; }
+h1.ten-bai { font-size: 20pt; text-align: center; color: #042C53; font-weight: 600; margin: 0 0 14pt; }
+h2, h3 { color: #042C53; font-weight: 600; }
+a { color: #185FA5; text-decoration: none; }
+img { max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+th, td { border: 1px solid #85B7EB; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #E6F1FB; color: #042C53; }
+.goc, .bd, .nut-qr, .bien-soan, .headerlink { display: none; }
+.tr { font-size: 7.5pt; color: #185FA5; }
+.admonition { border: 1px solid #85B7EB; border-radius: 6pt; padding: 0 8pt 6pt; margin: 8pt 0; }
+.admonition-title { font-weight: 600; color: #042C53; }
+.admonition.tomtat { border-color: #042C53; }
+.admonition.tomtat .admonition-title { background: #042C53; color: #fff; margin: 0 -8pt; padding: 3pt 8pt; }
+.admonition.canhbao { background: #fff1d6; border-color: #e5b45a; color: #7a4b00; }
+.buoc { border: 1px solid #85B7EB; background: #E6F1FB; border-radius: 6pt; padding: 4pt 8pt; }
+.buoc.chinh { background: #185FA5; color: #fff; } .buoc.ketluan { background: #042C53; color: #fff; }
+.buoc.canhbao { background: #fff1d6; border-color: #e5b45a; color: #7a4b00; }
+.muiten { text-align: center; color: #378ADD; } .muiten::before { content: "↓"; }
+.nhanh { display: flex; gap: 8pt; } .nhanh > div { flex: 1; }
+.chan-trai { position: running(chantrai); font-size: 8pt; color: #042C53; font-weight: 600; }
+.chan-trai img { width: 5mm; height: 5mm; vertical-align: middle; margin-right: 2mm; }
+.nguon-bai { border-top: 1px solid #e3e3e3; margin-top: 16pt; padding-top: 6pt; font-size: 9pt; }
+"""
+
+
+def bo_link_noi_bo(h):
+    # Chỉ giữ link ra nguồn gốc (http/https); link về app thì bỏ, giữ chữ
+    site = os.environ.get("SITE_URL", "github.io")
+    def thay(m):
+        href = m.group(1)
+        if href.startswith(("http://", "https://")) and site not in href:
+            return m.group(0)
+        return m.group(2)
+    h = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', '', h, flags=re.S)
+    return re.sub(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', thay, h, flags=re.S)
+
+
+def on_post_build(config, **kw):
+    if not BAI:
+        return
+    try:
+        from weasyprint import HTML
+    except Exception as e:  # máy không có WeasyPrint: bỏ qua, workflow trên GitHub có cài
+        log.info("Bỏ qua PDF (chưa cài WeasyPrint): %s", e)
+        return
+    dau_svg = os.path.join(config["docs_dir"], "assets", "xuat", "jsp-chu-ky.svg")
+    with open(dau_svg, "rb") as f:
+        svg = f.read()
+    dau = "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+    for src, b in BAI.items():
+        than = re.sub(r"^# +.+$", "", b["md"], count=1, flags=re.M)
+        noi_dung = md_lib.markdown(than, extensions=config["markdown_extensions"],
+                                   extension_configs=config["mdx_configs"])
+        noi_dung = bo_link_noi_bo(noi_dung)
+        ten_css = b["tieu_de"].replace("\\", "\\\\").replace('"', '\\"')
+        trang = ('<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">'
+                 '<title>{t}</title><meta name="author" content="JSP"><meta name="generator" content="JSP">'
+                 '<style>{css}</style></head><body><div class="chan-trai"><img src="{dau}" alt="">Made by JSP</div>'
+                 '<h1 class="ten-bai">{t}</h1>{nd}'
+                 '<p style="font-size:8pt;color:#555">Biên soạn: JSP · Cập nhật {ngay}</p></body></html>'
+                 ).format(t=html.escape(b["tieu_de"]), css=CSS_PDF.replace("__TEN__", ten_css), dau=dau,
+                          nd=noi_dung, ngay=b["ngay"])
+        dich = os.path.join(config["site_dir"], b["pdf"])
+        os.makedirs(os.path.dirname(dich), exist_ok=True)
+        HTML(string=trang, base_url=b["thu_muc"] + os.sep).write_pdf(dich)
+        log.info("PDF: %s -> %s", src, b["pdf"])
