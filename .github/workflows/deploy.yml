@@ -18,8 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install mkdocs-material==9.*
-      - run: mkdocs build --strict
+      - run: pip install "mkdocs-material==9.*" "mkdocs-encryptcontent-plugin==3.*"
+      - name: Kiểm tra đã có mật khẩu
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: test -n "$SITE_PASSWORD" || (echo "Chưa đặt secret SITE_PASSWORD: dừng để không xuất bản bài chưa khoá" && exit 1)
+      - name: Build
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

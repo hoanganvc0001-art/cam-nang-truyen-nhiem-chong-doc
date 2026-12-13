@@ -1,9 +1,6 @@
 site_name: Cẩm nang Truyền nhiễm & Chống độc
 site_description: Bản dịch tiếng Việt tài liệu Truyền nhiễm và Chống độc
 site_url: https://hoanganvc0001-art.github.io/cam-nang-truyen-nhiem-chong-doc/
-repo_url: https://github.com/hoanganvc0001-art/cam-nang-truyen-nhiem-chong-doc
-repo_name: Báo lỗi / góp ý
-edit_uri: ""
 
 theme:
   name: material
@@ -33,6 +30,23 @@ theme:
 plugins:
   - search:
       lang: vi
+  # Khoá toàn bộ nội dung bằng mật khẩu (AES-256, giải mã trong trình duyệt).
+  # Mật khẩu lấy từ GitHub Secret SITE_PASSWORD; thiếu secret thì build dừng để không lộ bài.
+  - encryptcontent:
+      global_password: !ENV [SITE_PASSWORD]
+      search_index: encrypted
+      threshold_warning_min_entropy: 50
+      remember_password: true
+      session_storage: false
+      title_prefix: ""
+      summary: "Tài liệu lưu hành nội bộ"
+      placeholder: "Nhập mật khẩu"
+      password_button: true
+      password_button_text: "Mở khoá"
+      decryption_failure_message: "Sai mật khẩu"
+      encryption_info_message: "Nội dung đã được mã hoá. Liên hệ quản trị để nhận mật khẩu."
+      input_class: md-search__input
+      button_class: md-button md-button--primary
 
 markdown_extensions:
   - admonition
@@ -53,6 +67,7 @@ extra_javascript:
 
 extra:
   generator: false
+  issues_url: https://github.com/hoanganvc0001-art/cam-nang-truyen-nhiem-chong-doc/issues/new
 
 nav:
   - Trang chủ: index.md

@@ -5,7 +5,8 @@
 
   function trangChu() {
     const o = document.getElementById('tim-o');
-    if (!o) return;
+    if (!o || o.dataset.san) return;
+    o.dataset.san = '1';
     const the = [...document.querySelectorAll('.the-luoi .the')];
     const trong = document.querySelector('.trong');
     const chips = [...document.querySelectorAll('.chip')];
@@ -59,4 +60,8 @@
 
   const chayHet = () => { trangChu(); cauGoc(); };
   if (window.document$) document$.subscribe(chayHet); else document.addEventListener('DOMContentLoaded', chayHet);
+  // Nội dung được giải mã sau khi nhập mật khẩu: chạy lại khi phần bài thay đổi
+  const theoDoi = new MutationObserver(chayHet);
+  const gan = () => { const c = document.querySelector('.md-content'); if (c) theoDoi.observe(c, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gan); else gan();
 })();

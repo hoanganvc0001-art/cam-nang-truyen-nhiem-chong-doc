@@ -2,6 +2,11 @@
 
 Web app MkDocs Material (theme "Phác đồ BYT"), bản dịch tiếng Việt tài liệu y khoa tiếng Anh. Deploy GitHub Pages qua `.github/workflows/deploy.yml` khi push `main`.
 
+## Bảo mật
+- Toàn site khoá bằng mật khẩu (mkdocs-encryptcontent-plugin, secret `SITE_PASSWORD`); thiếu secret thì workflow dừng. Không bao giờ ghi mật khẩu vào repo, commit, PR hay memory.
+- Có meta noindex. Không thêm `repo_url`, sitemap hay link công khai tới repo.
+- Build thử trên máy: `SITE_PASSWORD=bat-ky mkdocs build --strict`, xoá `encryptcontent.cache` sau đó.
+
 ## Nguồn tài liệu (Google Drive)
 - Thư mục chủ: "Tài liệu App tra cứu" — id `1xttkWGNQHa39zxYXkYKTD6lnjKOFdS9m`
 - Truyền nhiễm — id `1APhag2HXgGwkJizJNWSCR_cIabmn1PqJ` → `docs/truyen-nhiem/`
