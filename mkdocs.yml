@@ -35,7 +35,7 @@ plugins:
   - encryptcontent:
       global_password: !ENV [SITE_PASSWORD]
       search_index: encrypted
-      threshold_warning_min_entropy: 50
+      threshold_warning_min_entropy: 0
       remember_password: true
       session_storage: false
       title_prefix: ""
