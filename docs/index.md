@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Cẩm nang Truyền nhiễm & Chống độc
+# Guideline
 
 <div class="cm" markdown>
 <a href="truyen-nhiem/"><b>Truyền nhiễm</b><span>Nhiễm khuẩn, virus, ký sinh trùng, kháng sinh</span></a>

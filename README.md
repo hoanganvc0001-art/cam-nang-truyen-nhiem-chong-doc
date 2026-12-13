@@ -1,4 +1,4 @@
-# Cẩm nang Truyền nhiễm & Chống độc
+# Guideline
 
 Bản dịch tiếng Việt tài liệu Truyền nhiễm và Chống độc, dạng web app cài được trên điện thoại (PWA, xem offline).
 

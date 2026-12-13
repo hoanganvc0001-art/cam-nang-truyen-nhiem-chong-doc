@@ -22,7 +22,11 @@ jobs:
       - name: Kiểm tra đã có mật khẩu
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
-        run: test -n "$SITE_PASSWORD" || (echo "Chưa đặt secret SITE_PASSWORD: dừng để không xuất bản bài chưa khoá" && exit 1)
+        run: |
+          if [ -z "$SITE_PASSWORD" ]; then
+            echo "Chua dat secret SITE_PASSWORD - dung de khong xuat ban bai chua khoa"
+            exit 1
+          fi
       - name: Build
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}

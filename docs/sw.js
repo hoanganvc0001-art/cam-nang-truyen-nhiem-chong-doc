@@ -1,5 +1,5 @@
 // Offline: lưu trang đã mở và tài nguyên; ưu tiên mạng cho HTML để luôn có bản mới nhất.
-const C = 'camnang-v2';
+const C = 'camnang-v3';
 const CORE = ['./', './manifest.webmanifest', './assets/css/byt.css', './assets/js/app.js', './search/search_index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

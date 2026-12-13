@@ -1,4 +1,4 @@
-# Cẩm nang Truyền nhiễm & Chống độc
+# Guideline (Truyền nhiễm & Chống độc)
 
 Web app MkDocs Material (theme "Phác đồ BYT"), bản dịch tiếng Việt tài liệu y khoa tiếng Anh. Deploy GitHub Pages qua `.github/workflows/deploy.yml` khi push `main`.
 
