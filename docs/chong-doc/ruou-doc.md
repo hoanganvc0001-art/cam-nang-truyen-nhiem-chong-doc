@@ -203,10 +203,6 @@ Là bước quan trọng nhất sau hồi sức: ngăn tạo chất chuyển ho�
 - Tiếp tục đến khi nồng độ rượu độc đo hoặc dự kiến **< 25 mg/dL** (ngưỡng đồng thuận nhiều hơn là dữ liệu)
 
 Liều fomepizol: nạp 15 mg/kg TM, sau đó 10 mg/kg mỗi 12 giờ <span class="tr">(tr. 1428)</span>.
-{ .vi }
-
-"…15 mg/kg intravenously as an initial loading dose followed by 10 mg/kg every 12 hours."
-{ .goc }
 
 ### Lọc máu
 

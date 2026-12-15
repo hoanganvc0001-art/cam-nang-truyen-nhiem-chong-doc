@@ -82,10 +82,6 @@ FDA nhóm C. Nên dùng khi ngộ độc xyanua đáng kể vì lợi ích cho m
 | Dung dịch | Màu đỏ sẫm, không có hạt; dùng trong 6 giờ sau pha |
 
 Người lớn 5 g TM trong 15 phút, lặp lại khi cần <span class="tr">(tr. 1696)</span>.
-{ .vi }
-
-"The initial dose of hydroxocobalamin in adults is 5 g."
-{ .goc }
 
 **Kèm natri thiosulfat** <span class="tr">(tr. 1696)</span>:
 

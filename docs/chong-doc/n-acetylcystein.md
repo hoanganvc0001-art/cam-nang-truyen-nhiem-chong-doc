@@ -37,10 +37,6 @@ NAC là hợp chất có nhóm thiol (R-SH). NAC làm tăng cystein nội bào b
 **Giai đoạn sớm** (APAP đang chuyển hoá thành NAPQI, N-acetyl benzoquinoneimine): NAC khử độc nhanh NAPQI <span class="tr">(tr. 492)</span>.
 
 NAC ngăn hiệu quả độc tính gan nếu được dùng trước khi dự trữ GSH giảm còn 30% mức bình thường, mức này đạt khoảng 6 đến 8 giờ sau khi uống liều độc <span class="tr">(tr. 492)</span>.
-{ .vi }
-
-"…before GSH stores are depleted to 30% of normal."
-{ .goc }
 
 - Ở vai trò phòng ngừa, NAC chủ yếu là tiền chất tổng hợp GSH. Cystein là yếu tố giới hạn tốc độ tổng hợp GSH <span class="tr">(tr. 492)</span>
 - [NAC] liên quan trực tiếp với lượng NAPQI được khử độc: [NAPQI] (và có lẽ [APAP]) càng cao thì càng cần [NAC] cao <span class="tr">(tr. 492)</span>
@@ -154,10 +150,6 @@ Dung dịch NAC TM ưu trương (2.600 mOsm/L), tương hợp với G5%, NaCl 0,
 ## Vai trò trong ngộ độc paracetamol
 
 Trong quá liều cấp, bắt đầu NAC nếu [APAP] huyết thanh nằm trên hoặc cao hơn đường điều trị của toán đồ Rumack-Matthew, hoặc bệnh sử gợi ý uống cấp từ 150 mg/kg trở lên và không có kết quả xét nghiệm trong vòng 8 giờ sau uống <span class="tr">(tr. 494)</span>.
-{ .vi }
-
-"…an acute APAP ingestion of 150 mg/kg or greater…"
-{ .goc }
 
 - Uống mạn tính: bắt đầu NAC nếu AST trên mức bình thường **hoặc** [APAP] cao hơn mong đợi so với liều và thời gian <span class="tr">(tr. 494)</span>
 - FDA phê duyệt NAC TM cho lượng APAP có khả năng gây độc gan trong vòng 8–10 giờ sau uống; dung dịch uống và viên sủi được duyệt theo phác đồ 72 giờ <span class="tr">(tr. 494)</span>
@@ -217,18 +209,10 @@ Không ngừng NAC vì phản ứng nhẹ: điều trị thiếu NAC liên quan 
 ### Phác đồ tĩnh mạch chuẩn
 
 Liều nạp 150 mg/kg (tối đa 15 g) trong 200 mL G5% truyền 60 phút, tiếp 50 mg/kg (tối đa 5 g) trong 500 mL G5% truyền 4 giờ, tiếp 100 mg/kg (tối đa 10 g) trong 1.000 mL G5% truyền 16 giờ (6,25 mg/kg/giờ) <span class="tr">(tr. 495)</span>.
-{ .vi }
-
-"…150 mg/kg… over 60 minutes… 50 mg/kg… over 4 hours… 100 mg/kg… over 16 hours"
-{ .goc }
 
 ### Phác đồ uống (dung dịch hoặc viên sủi)
 
 Liều nạp 140 mg/kg uống hoặc qua sonde; 4 giờ sau cho 70 mg/kg mỗi 4 giờ, thêm 17 liều, tổng 1.330 mg/kg <span class="tr">(tr. 495)</span>.
-{ .vi }
-
-"…70 mg/kg should be given every 4 hours, for an additional 17 doses…"
-{ .goc }
 
 - Dung dịch pha loãng thành 5%, có thể pha với nước ngọt cho dễ uống. Viên sủi hoà trong 150 mL hoặc 300 mL nước tuỳ liều <span class="tr">(tr. 495)</span>
 - Nôn trong vòng 1 giờ sau uống: uống lại liều đó hoặc chuyển TM <span class="tr">(tr. 495)</span>

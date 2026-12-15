@@ -71,10 +71,6 @@ Nọc khác nhau nhiều giữa các loài và cả trong cùng loài, nên các
 - Neostigmin xịt mũi đang nghiên cứu (chuột, một ca người tình nguyện) <span class="tr">(tr. 1635)</span>
 
 Thử atropin rồi neostigmin khi chưa có kháng nọc <span class="tr">(tr. 1635)</span>.
-{ .vi }
-
-"…administration is reasonable if antivenom is unavailable or delayed."
-{ .goc }
 
 ### Khác
 

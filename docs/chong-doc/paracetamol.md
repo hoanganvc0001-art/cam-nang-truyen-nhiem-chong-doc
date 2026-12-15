@@ -97,10 +97,6 @@ Không có dấu hiệu lâm sàng sớm nào tiên đoán được độc tính
 - Phức hợp APAP–protein (APAP-CYS): phát hiện được sau vài giờ, đỉnh cùng AST, thời gian bán thải khoảng 27 giờ <span class="tr">(tr. 475)</span>
 
 Định nghĩa độc tính gan do APAP: đỉnh AST hoặc ALT trên 1.000 IU/L <span class="tr">(tr. 475)</span>.
-{ .vi }
-
-Acetaminophen-induced hepatotoxicity is defined as a peak [AST] or [ALT] above 1,000 IU/L.
-{ .goc }
 
 - Ở giai đoạn III, rối loạn PT/INR, glucose, lactat, creatinin và pH quan trọng hơn nhiều so với mức tăng aminotransferase để tiên lượng và điều trị <span class="tr">(tr. 475)</span>
 - **Thận:** bất thường chung < 1%, nhưng đến 25% ở bệnh nhân độc tính gan đáng kể và 50–80% ở bệnh nhân suy gan; hay gặp hơn khi dùng lặp lại quá liều, ở vị thành niên và người cao tuổi. Creatinin thường tăng ngày 2–5, đỉnh ngày 5–7 (3–16), về bình thường sau khoảng 1 tháng. Tổn thương thận cần lọc máu hầu như chỉ gặp khi tổn thương gan nặng. Hiếm khi có tổn thương thận nhẹ mà không tăng aminotransferase <span class="tr">(tr. 475)</span>
@@ -135,10 +131,6 @@ Acetaminophen-induced hepatotoxicity is defined as a peak [AST] or [ALT] above 1
 - Đường gốc rất nhạy, ít đặc hiệu: không điều trị, chỉ 60% bệnh nhân trên đường này có độc tính gan; nguy cơ rất thấp khi ngay sát đường, gần như chắc chắn khi rất cao <span class="tr">(tr. 476)</span>
 
 Đường dùng ở Mỹ song song với đường gốc nhưng hạ thấp 25%: gọi là đường điều trị hay đường "150", bắt đầu 150 mcg/mL ở giờ 4 và kết thúc 4,7 mcg/mL ở giờ 24 <span class="tr">(tr. 476)</span>.
-{ .vi }
-
-"…150 mcg/mL at 4 hours… 4.7 mcg/mL 24 hours following the overdose."
-{ .goc }
 
 Hình toán đồ: xem hình 33–3, tr. 477.
 
@@ -201,10 +193,6 @@ Hình toán đồ: xem hình 33–3, tr. 477.
 **Vai trò xét nghiệm** <span class="tr">(tr. 479)</span>:
 
 Nếu AST bình thường, bệnh nhân được coi là có nguy cơ khi [APAP] từ 10 mcg/mL trở lên <span class="tr">(tr. 479)</span>.
-{ .vi }
-
-"…at risk if the [APAP] is 10 mcg/mL or above."
-{ .goc }
 
 - AST tăng: có nguy cơ, bất kể [APAP]
 - Ngưỡng cao hơn để không điều trị ([APAP] < 30 mcg/mL, AST gấp 2 bình thường) chưa được nghiên cứu
@@ -294,10 +282,6 @@ Chi tiết về NAC (dược lý, bảng liều theo cân nặng, xử trí ph�
 - Có "cửa sổ" sau quá liều để bắt đầu NAC trước khi tổn thương gan mà không giảm hiệu quả
 
 Hiệu quả của NAC gần như hoàn toàn nếu bắt đầu trong vòng 8 giờ sau quá liều cấp. Nguy cơ độc tính gan bắt đầu tăng từ giờ 6 với [APAP] > 600 mcg/mL và gần giờ 8 với [APAP] ngay trên đường điều trị; vì vậy bắt đầu NAC sớm nhất có thể sau giờ 4 và không trì hoãn quá 8 giờ <span class="tr">(tr. 482)</span>.
-{ .vi }
-
-"…not delayed past 8 hours."
-{ .goc }
 
 - Tác dụng sau khi NAPQI đã gắn: đảo ngược oxy hoá NAPQI trên tế bào gan người in vitro; giảm tổn thương tế bào. Thử nghiệm ngẫu nhiên tiến cứu: ngay cả khi đã suy gan tối cấp, NAC TM giảm nhu cầu vận mạch, giảm phù não và tử vong, dù mức tổn thương gan không khác, gợi ý lợi ích chủ yếu ngoài gan. NAC duy trì dòng máu não khi phù não tốt hơn mannitol và tăng thông khí <span class="tr">(tr. 482)</span>
 - Tổn thương thận do APAP: NAC ít tác dụng (người), không có hại; ít dữ liệu để khuyến cáo NAC cho tổn thương thận đơn độc hoặc sau khi gan đã hồi phục <span class="tr">(tr. 482)</span>
