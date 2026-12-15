@@ -15,7 +15,7 @@ Web app MkDocs Material (theme "Phác đồ BYT"), bản dịch tiếng Việt t
 ## Quy tắc dịch
 - Dịch nguyên văn, không thêm/bớt ý, không suy diễn. Số liệu, liều, đơn vị, ngưỡng chép đúng từ bản gốc.
 - Mỗi ý có số trang gốc: `<span class="tr">(tr. 12)</span>`.
-- Câu quan trọng (định nghĩa, liều) kèm câu gốc: đoạn tiếng Việt `{ .vi }`, đoạn tiếng Anh ngay sau với `{ .goc }`.
+- Không kèm câu gốc tiếng Anh trong bài (người dùng yêu cầu bỏ ngày 2026-12-15).
 - Thuật ngữ: giữ tên thuốc theo INN; lần đầu ghi thuật ngữ Anh trong ngoặc.
 - PDF dài: đọc toàn bộ file (download_file_content), không chỉ 80 trang đầu.
 

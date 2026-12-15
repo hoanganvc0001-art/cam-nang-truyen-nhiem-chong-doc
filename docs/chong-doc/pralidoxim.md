@@ -136,10 +136,6 @@ FDA nhóm C; chưa có nghiên cứu sinh sản, báo cáo ở người ít. Vì
 | Trẻ em | 30 mg/kg (tối đa 2 g) TM trong 15–30 phút | 10–20 mg/kg/giờ (tối đa 650 mg/giờ) |
 
 Nạp pralidoxim clorid 30 mg/kg (tối đa 2 g) trong 15–30 phút, sau đó truyền duy trì <span class="tr">(tr. 1511)</span>.
-{ .vi }
-
-"…loading dose of pralidoxime chloride of 30 mg/kg (up to 2 g)…"
-{ .goc }
 
 **Pha thuốc và đường dùng** <span class="tr">(tr. 1511)</span>:
 

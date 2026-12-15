@@ -86,10 +86,6 @@ FDA xếp nhóm C; atropin qua nhau thai và được khuyến cáo dùng khi c�
 | Duy trì | Truyền TM 10–20% tổng liều nạp mỗi giờ; thường dùng 0,5–1,5 mg/giờ, pha trong NaCl 0,9% |
 
 Khuyến cáo gấp đôi liều mỗi 3–5 phút đến khi thấy cải thiện <span class="tr">(tr. 1505)</span>.
-{ .vi }
-
-"…doubled every 3 to 5 minutes until improvement is observed."
-{ .goc }
 
 **Thử nghiệm ngẫu nhiên ở Bangladesh** (ngộ độc OP hơn mức nhẹ): bolus chuẩn 2–5 mg TM mỗi 10–15 phút so với gấp đôi liều (1,8–3 mg, gấp đôi mỗi 5 phút, sau đó truyền 10–20% tổng liều mỗi giờ). Thời gian đến atropin hoá giảm hơn 90% (152 xuống 24 phút), ngộ độc atropin giảm từ 28% xuống 12%, ít hội chứng trung gian hơn, tỉ lệ sống tăng <span class="tr">(tr. 1505)</span>.
 
