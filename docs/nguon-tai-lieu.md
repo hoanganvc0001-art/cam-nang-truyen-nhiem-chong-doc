@@ -32,6 +32,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc thuốc an thần gây ngủ](chong-doc/an-than-gay-ngu.md) | 1084–1093 |
 | [Flumazenil](chong-doc/flumazenil.md) | 1094–1098 |
 | [Benzodiazepin (thuốc giải)](chong-doc/benzodiazepin-thuoc-giai.md) | 1135–1142 |
+| [Ngộ độc chì, thuốc thải độc chì (BAL, CaNa2EDTA, succimer)](chong-doc/chi.md) | 1292–1305 |
 | [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
 | [Fomepizol (4-methylpyrazol)](chong-doc/fomepizol.md) | 1435–1439 |
 | [Ethanol làm thuốc giải độc](chong-doc/ethanol-giai-doc.md) | 1440–1443 |
