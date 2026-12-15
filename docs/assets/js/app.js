@@ -1,9 +1,11 @@
-// Tìm kiếm không dấu + chip lọc ở trang chủ; nút hiện câu gốc tiếng Anh ở từng bài.
+// Tìm kiếm không dấu ở trang chủ; nút hiện câu gốc tiếng Anh ở từng bài.
 (function () {
   const bo = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const gocSite = () => new URL('../../', document.querySelector('script[src*="app.js"]').src);
   let chiMuc = null;
+  // Mục của bài theo đường dẫn: [tiền tố, nhãn, lớp màu]
+  const MUC = [['chong-doc/', 'Chống độc', 'cd'], ['truyen-nhiem/', 'Truyền nhiễm', 'tn']];
 
   // Chỉ mục tìm kiếm (search/tim.json) được mã hoá bằng mật khẩu; dùng mật khẩu đã nhớ trên máy sau khi mở khoá
   function napChiMuc() {
@@ -54,11 +56,7 @@
     const o = document.getElementById('tim-o');
     if (!o || o.dataset.san) return;
     o.dataset.san = '1';
-    const the = [...document.querySelectorAll('.the-luoi .the')];
-    const trong = document.querySelector('.trong');
-    const chips = [...document.querySelectorAll('.chip')];
-    let loc = 'tat-ca';
-    // Hộp xem trước kết quả ngay dưới ô tìm
+    // Kết quả xem trước ngay dưới ô tìm
     const hop = document.createElement('div');
     hop.className = 'tim-kq';
     hop.id = 'tim-kq';
@@ -67,17 +65,9 @@
     o.setAttribute('aria-controls', 'tim-kq');
     o.after(hop);
     let ds = null;
-    // Ghép toàn văn từng bài vào thẻ để lọc thẻ theo cả nội dung
-    Promise.resolve(napChiMuc()).then(j => {
-      if (!j) return;
-      ds = j;
-      the.forEach(t => {
-        const href = new URL(t.getAttribute('href'), location.href).pathname;
-        t.dataset.tv = j.filter(m => new URL(m.u, gocSite()).pathname === href).map(m => m.bh + ' ' + m.bx).join(' ');
-      });
-      chay();
-    });
-    function xemTruoc(q) {
+    Promise.resolve(napChiMuc()).then(j => { if (j) { ds = j; chay(); } });
+    function chay() {
+      const q = bo(o.value.trim());
       if (q.length < 2) { hop.hidden = true; hop.innerHTML = ''; return; }
       if (!ds) {
         hop.innerHTML = '<p class="tim-kq-trong">Đang tải chỉ mục… (cần mở khoá bằng mật khẩu trước)</p>';
@@ -85,42 +75,30 @@
         return;
       }
       const { tu, kq } = timKiem(ds, q);
-      if (!kq.length) {
-        hop.innerHTML = '<p class="tim-kq-trong">Không thấy đề mục nào có “' + esc(o.value.trim()) + '”</p>';
+      // Gộp theo bài: mỗi bài một dòng, chỉ hiện tên bài, xếp theo điểm cao nhất
+      const bai = new Map();
+      kq.forEach(({ m, d }) => { const u = m.u.split('#')[0]; if (!bai.has(u)) bai.set(u, { m, d }); });
+      if (!bai.size) {
+        hop.innerHTML = '<p class="tim-kq-trong">Chưa tìm thấy bài nào có “' + esc(o.value.trim()) + '”. Thử từ khác hoặc gõ ngắn hơn.</p>';
       } else {
-        const bai = new Set(kq.map(k => k.m.u.split('#')[0]));
-        hop.innerHTML = '<p class="tim-kq-dem">' + kq.length + ' đề mục trong ' + bai.size + ' bài</p>' +
-          kq.slice(0, 12).map(({ m }) => '<a class="kq" role="option" href="' + esc(new URL(m.u, gocSite()).href) + '">' +
-            '<span class="kq-bai">' + esc(m.t) + '</span>' +
-            (m.h ? '<span class="kq-muc">' + trich(m.h, m.bh, tu) + '</span>' : '') +
-            '<span class="kq-trich">' + trich(m.x, m.bx, tu) + '</span></a>').join('') +
-          (kq.length > 12 ? '<p class="tim-kq-dem">Gõ thêm chữ để thu hẹp, còn ' + (kq.length - 12) + ' đề mục nữa</p>' : '');
+        hop.innerHTML = '<p class="tim-kq-dem">' + bai.size + ' bài phù hợp</p>' +
+          [...bai.entries()].map(([u, { m }]) => {
+            const muc = MUC.find(x => u.startsWith(x[0])) || ['', 'Khác', 'khac'];
+            return '<a class="kq kq-' + muc[2] + '" role="option" href="' + esc(new URL(u, gocSite()).href) + '">' +
+              '<span class="kq-ten">' + trich(m.t, m.bt, tu) + '</span>' +
+              '<span class="kq-nhan">' + muc[1] + '</span></a>';
+          }).join('');
       }
       hop.hidden = false;
     }
-    function chay() {
-      const q = bo(o.value.trim());
-      let n = 0;
-      the.forEach(t => {
-        const hop = (loc === 'tat-ca' || (t.dataset.loc || '').split(' ').includes(loc)) && (!q || q.split(/\s+/).every(w => bo(t.textContent).includes(w) || (t.dataset.tv || '').includes(w)));
-        t.style.display = hop ? '' : 'none';
-        if (hop) n++;
-      });
-      if (trong) trong.style.display = n ? 'none' : 'block';
-      xemTruoc(q);
-    }
     o.addEventListener('input', chay);
-    o.addEventListener('focus', () => { if (o.value.trim().length >= 2) chay(); });
+    o.addEventListener('focus', chay);
     o.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { hop.hidden = true; }
+      if (e.key === 'Escape') { o.value = ''; chay(); }
       if (e.key === 'Enter') { const a = hop.querySelector('a.kq'); if (a && !hop.hidden) { e.preventDefault(); a.click(); } }
     });
-    document.addEventListener('click', e => { if (!e.target.closest('.tim')) hop.hidden = true; });
-    chips.forEach(c => c.addEventListener('click', () => {
-      loc = c.dataset.loc;
-      chips.forEach(x => x.setAttribute('aria-pressed', x === c));
-      chay();
-    }));
+    // Mở từ nút tìm ở đầu trang bài: đặt con trỏ vào ô tìm
+    if (location.hash === '#tim' && matchMedia('(min-width:45em)').matches) o.focus();
     chay();
   }
 
@@ -194,7 +172,42 @@
     nen.querySelector('[data-a=png]').focus();
   }
 
-  const chayHet = () => { trangChu(); cauGoc(); nutQR(); };
+  // Nút kính lúp ở đầu trang (trừ trang chủ): quay về ô tìm
+  function nutTim() {
+    const dau = document.querySelector('.md-header__inner');
+    if (!dau || dau.querySelector('.nut-tim') || document.querySelector('.tc-dau')) return;
+    const a = document.createElement('a');
+    a.className = 'md-header__button nut-tim';
+    a.href = new URL('#tim', gocSite()).href;
+    a.title = a.ariaLabel = 'Tìm kiếm';
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>';
+    dau.append(a);
+  }
+
+  // Nút chỉnh cỡ chữ góc dưới trái (nhớ trên máy). Bậc 0 = mặc định, mỗi bậc 10%
+  function nutCoChu() {
+    if (document.querySelector('.co-chu')) return;
+    const dat = n => {
+      n = Math.max(-2, Math.min(5, n));
+      try { localStorage.setItem('co-chu', n); } catch (e) {}
+      document.documentElement.style.setProperty('--co', 1 + n / 10);
+      return n;
+    };
+    let n = 0;
+    try { n = parseInt(localStorage.getItem('co-chu') || '0', 10) || 0; } catch (e) {}
+    const hop = document.createElement('div');
+    hop.className = 'co-chu';
+    hop.setAttribute('role', 'group');
+    hop.setAttribute('aria-label', 'Cỡ chữ');
+    hop.innerHTML = '<button type="button" data-d="-1" aria-label="Giảm cỡ chữ">A<sup>−</sup></button><button type="button" data-d="0" aria-label="Cỡ chữ mặc định" class="co-goc">Aa</button><button type="button" data-d="1" aria-label="Tăng cỡ chữ">A<sup>+</sup></button>';
+    hop.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const d = +b.dataset.d; n = dat(d === 0 ? 0 : n + d);
+    });
+    document.body.append(hop);
+  }
+
+  const chayHet = () => { nutCoChu(); trangChu(); cauGoc(); nutQR(); nutTim(); };
   if (window.document$) document$.subscribe(chayHet); else document.addEventListener('DOMContentLoaded', chayHet);
   // Nội dung được giải mã sau khi nhập mật khẩu: chạy lại khi phần bài thay đổi
   const theoDoi = new MutationObserver(chayHet);

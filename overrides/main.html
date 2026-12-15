@@ -5,10 +5,20 @@
   <meta name="referrer" content="no-referrer">
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#042C53">
+  <script>try{var n=parseInt(localStorage.getItem('co-chu')||'0',10)||0;document.documentElement.style.setProperty('--co',1+n/10)}catch(e){}</script>
   <link rel="apple-touch-icon" href="{{ 'assets/icons/icon-192.png' | url }}">
 {% endblock %}
 {% block content %}
+  {% if page and page.is_homepage %}
+  <div class="tc-dau">
+    <img class="tc-logo" src="{{ 'assets/icons/icon-512.png' | url }}" alt="" width="112" height="112">
+    <p class="tc-ten">Guideline</p>
+  </div>
+  {% endif %}
   {{ super() }}
+  {% if page and page.is_homepage %}
+  <div class="tc-jsp"><img src="{{ 'assets/xuat/jsp-chu-ky.svg' | url }}" alt="" width="32" height="32"><span>Made by JSP</span></div>
+  {% endif %}
   {% if page and not page.is_homepage %}
   <div class="baoloi">
     <a class="md-button" href="{{ config.extra.issues_url }}?title={{ ('Báo lỗi: ' ~ page.title) | urlencode }}&body={{ ('Trang: ' ~ page.url ~ '\n\nMô tả lỗi (đoạn nào, sai gì, nguồn đúng là gì):\n') | urlencode }}" target="_blank" rel="noopener">Báo lỗi bài này</a>

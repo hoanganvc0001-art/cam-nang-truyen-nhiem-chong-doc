@@ -13,12 +13,9 @@ theme:
     scheme: default
     primary: custom
     accent: custom
-  icon:
-    logo: material/book-open-page-variant
+  logo: assets/icons/icon-192.png
   favicon: assets/icons/icon-192.png
   features:
-    - navigation.tabs
-    - navigation.sections
     - navigation.instant
     - navigation.top
     - navigation.indexes
@@ -74,43 +71,12 @@ extra:
 hooks:
   - hooks/jsp.py
 
-# Thanh bên: mỗi mục có nhóm "Tài liệu tham khảo", chỉ liệt kê bài dịch từ file bác sĩ đã upload.
-# Chưa có bài thì chưa thêm nhóm (MkDocs không cho nhóm rỗng).
+# Thanh bên chỉ có Trang chủ và Nguồn tài liệu. Bài viết không nằm trong nav:
+# vẫn được build, tìm được qua ô tìm ở trang chủ và liệt kê ở trang Nguồn tài liệu.
 nav:
   - Trang chủ: index.md
-  - Truyền nhiễm:
-      - truyen-nhiem/index.md
-  - Chống độc:
-      - chong-doc/index.md
-      - Tài liệu tham khảo:
-          - Ngộ độc paracetamol: chong-doc/paracetamol.md
-          - N-acetylcystein (NAC): chong-doc/n-acetylcystein.md
-          - Ngộ độc thuốc trừ sâu phospho hữu cơ và carbamat: chong-doc/phospho-huu-co-carbamat.md
-          - Atropin: chong-doc/atropin.md
-          - Pralidoxim (2-PAM): chong-doc/pralidoxim.md
-          - Ngộ độc rượu độc (methanol, ethylen glycol, isopropanol): chong-doc/ruou-doc.md
-          - Fomepizol (4-methylpyrazol): chong-doc/fomepizol.md
-          - Ethanol làm thuốc giải độc: chong-doc/ethanol-giai-doc.md
-          - Ngộ độc khí carbon monoxid (CO): chong-doc/carbon-monoxid.md
-          - Oxy cao áp (HBO): chong-doc/oxy-cao-ap.md
-          - Ngộ độc xyanua và hydro sulfid (H2S): chong-doc/xyanua-hydro-sulfid.md
-          - Hydroxocobalamin (vitamin B12a): chong-doc/hydroxocobalamin.md
-          - Nitrit (amyl, natri) và natri thiosulfat: chong-doc/nitrit-natri-thiosulfat.md
-          - Rắn độc và thằn lằn độc bản địa Bắc Mỹ: chong-doc/ran-doc-bac-my.md
-          - Kháng nọc rắn Bắc Mỹ: chong-doc/khang-noc-ran-bac-my.md
-          - Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới): chong-doc/ran-doc-ngoai-lai.md
-          - Ngộ độc salicylat (aspirin, methyl salicylat): chong-doc/salicylat.md
-          - Natri bicarbonat: chong-doc/natri-bicarbonat.md
-          - Ngộ độc opioid: chong-doc/opioid.md
-          - Thuốc đối kháng opioid (naloxon, naltrexon): chong-doc/naloxon.md
-          - Ngộ độc thuốc an thần gây ngủ: chong-doc/an-than-gay-ngu.md
-          - Flumazenil: chong-doc/flumazenil.md
-          - Benzodiazepin (thuốc giải): chong-doc/benzodiazepin-thuoc-giai.md
-          - Ngộ độc thuốc chống trầm cảm 3 vòng: chong-doc/chong-tram-cam-3-vong.md
-          - Ngộ độc thuốc chẹn beta: chong-doc/chen-beta.md
-          - Glucagon: chong-doc/glucagon.md
-          - Ngộ độc thuốc chẹn kênh calci: chong-doc/chen-kenh-canxi.md
-          - Insulin liều cao: chong-doc/insulin-lieu-cao.md
-          - Ngộ độc digoxin và glycosid tim: chong-doc/digoxin-glycosid-tim.md
-          - Kháng thể Fab đặc hiệu digoxin: chong-doc/khang-the-fab-digoxin.md
-  - Hướng dẫn cập nhật: huong-dan.md
+  - Nguồn tài liệu: nguon-tai-lieu.md
+
+not_in_nav: |
+  /truyen-nhiem/
+  /chong-doc/

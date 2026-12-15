@@ -24,13 +24,14 @@ Web app MkDocs Material (theme "Phác đồ BYT"), bản dịch tiếng Việt t
 - Hình, sơ đồ, lưu đồ, bảng dạng ảnh: giữ nguyên ảnh gốc (trích từ PDF bằng PyMuPDF/pdfimages), lưu `docs/<mục>/img/<ten-bai>-<so>.png`, chú thích dịch bên dưới kèm `(tr. x)`.
 - Trích nguồn đầy đủ ở `nguon-bai`: tác giả/tổ chức, tên tài liệu, phiên bản, năm, link gốc (nếu có), file Drive.
 
-## Thanh bên "Tài liệu tham khảo"
-- Mỗi mục (Truyền nhiễm, Chống độc) có nhóm `Tài liệu tham khảo` trong `nav`, chỉ liệt kê bài dịch từ file đã có trong Drive. Không tạo bài trống/bài chờ.
-- Chưa có bài nào thì không thêm nhóm. Bài mẫu để tham khảo cấu trúc nằm ở `mau/` (không xuất bản).
+## Giao diện (từ 15/12/2026)
+- Thanh bên chỉ có 2 mục: Trang chủ, Nguồn tài liệu. Không có tab/mục Truyền nhiễm, Chống độc; bài viết nằm ngoài `nav` (`not_in_nav`), người dùng tìm bài qua ô tìm ở trang chủ.
+- Trang chủ tối giản: logo + "Guideline" + ô tìm (xem trước kết quả, không dấu) + "Made by JSP". Logo/chữ nằm ở `overrides/main.html` (không mã hoá), ô tìm ở `docs/index.md`.
+- Bài mẫu để tham khảo cấu trúc nằm ở `mau/` (không xuất bản).
 
 ## Nhận diện JSP (hooks/jsp.py)
 - Hook tự chèn nút "Mã QR / PDF" sau tiêu đề, dòng "Biên soạn: JSP · Cập nhật <ngày commit cuối>" cuối bài, và sinh PDF (WeasyPrint) vào `pdf/<hash>.pdf` (hash theo mật khẩu, chỉ ai mở khoá mới thấy link). Không chèn tay các phần này.
-- Con dấu: `docs/assets/xuat/jsp-chu-ky.svg`. Không thêm trang Giới thiệu, LICENSE hay giấy phép CC.
+- Con dấu: `docs/assets/xuat/jsp-chu-ky.svg`. Không thêm trang Giới thiệu, Hướng dẫn cập nhật, LICENSE hay giấy phép CC.
 
 ## Cấu trúc một bài
 1. `# Tiêu đề`, huy hiệu (`bd-dd` đầy đủ / `bd-tt` tóm tắt, `bd-cb` chờ duyệt → `bd-kt` khi bác sĩ duyệt, `bd-cu` hết hiệu lực)
@@ -39,6 +40,6 @@ Web app MkDocs Material (theme "Phác đồ BYT"), bản dịch tiếng Việt t
 4. `<div class="nguon-bai">` cuối bài: tên tài liệu, phiên bản, năm, link file Drive, người dịch, người duyệt
 
 ## Khi thêm bài
-- Thêm vào `nav` trong `mkdocs.yml`, thẻ ở trang mục (`docs/<mục>/index.md`) và trang chủ (thẻ + "Mới cập nhật", `data-loc` gồm `tn`/`cd` và `dd`/`tt`/`kt`).
+- Đặt file ở `docs/truyen-nhiem/` hoặc `docs/chong-doc/` (tự vào chỉ mục tìm kiếm), thêm một dòng vào bảng của tài liệu gốc trong `docs/nguon-tai-lieu.md`. Không thêm vào `nav`, không thêm thẻ ở trang chủ.
 - Mở PR, không push thẳng `main`; bác sĩ duyệt rồi mới merge. Chạy `mkdocs build --strict` trước khi push.
 - Tăng `C` trong `docs/sw.js` khi đổi CSS/JS để máy người dùng lấy bản mới.
