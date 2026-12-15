@@ -47,6 +47,7 @@ hide:
 <a class="the" href="chong-doc/an-than-gay-ngu/" data-loc="cd dd"><span class="ten">Ngộ độc thuốc an thần gây ngủ</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1084–1093</span></a>
 <a class="the" href="chong-doc/flumazenil/" data-loc="cd dd"><span class="ten">Flumazenil</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1094–1098</span></a>
 <a class="the" href="chong-doc/benzodiazepin-thuoc-giai/" data-loc="cd dd"><span class="ten">Benzodiazepin (thuốc giải)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1135–1142</span></a>
+<a class="the" href="chong-doc/chong-tram-cam-3-vong/" data-loc="cd dd"><span class="ten">Ngộ độc thuốc chống trầm cảm 3 vòng</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1044–1053</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -54,6 +55,7 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/chong-tram-cam-3-vong/">Ngộ độc thuốc chống trầm cảm 3 vòng</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/an-than-gay-ngu/">Ngộ độc thuốc an thần gây ngủ</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/flumazenil/">Flumazenil</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/benzodiazepin-thuoc-giai/">Benzodiazepin (thuốc giải)</a> <small>· 15/12/2026</small></li>
