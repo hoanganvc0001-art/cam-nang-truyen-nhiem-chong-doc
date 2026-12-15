@@ -1,0 +1,46 @@
+# Nguồn tài liệu
+
+Danh sách tài liệu gốc (tiếng Anh) đã được biên soạn sang tiếng Việt trong Guideline. Mỗi bài ghi số trang gốc và trích nguồn đầy đủ ở cuối bài.
+
+## Chống độc
+
+### Goldfrank's Toxicologic Emergencies, ấn bản 11 (2019)
+
+Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank's Toxicologic Emergencies*, 11th ed. McGraw-Hill Education; 2019. File: Google Drive *Tài liệu App tra cứu / Chống độc*.
+
+| Bài | Trang gốc |
+|---|---|
+| [Ngộ độc paracetamol (acetaminophen)](chong-doc/paracetamol.md) | 472–491 |
+| [N-acetylcystein (NAC)](chong-doc/n-acetylcystein.md) | 492–500 |
+| [Ngộ độc opioid](chong-doc/opioid.md) | 519–537 |
+| [Thuốc đối kháng opioid (naloxon, naltrexon)](chong-doc/naloxon.md) | 538–544 |
+| [Ngộ độc salicylat (aspirin, methyl salicylat)](chong-doc/salicylat.md) | 555–566 |
+| [Natri bicarbonat](chong-doc/natri-bicarbonat.md) | 567–573 |
+| [Ngộ độc thuốc chẹn beta](chong-doc/chen-beta.md) | 924–940 |
+| [Glucagon](chong-doc/glucagon.md) | 941–944 |
+| [Ngộ độc thuốc chẹn kênh calci](chong-doc/chen-kenh-canxi.md) | 945–952 |
+| [Insulin liều cao](chong-doc/insulin-lieu-cao.md) | 953–958 |
+| [Ngộ độc digoxin và glycosid tim](chong-doc/digoxin-glycosid-tim.md) | 969–976 |
+| [Kháng thể Fab đặc hiệu digoxin](chong-doc/khang-the-fab-digoxin.md) | 977–984 |
+| [Ngộ độc thuốc chống trầm cảm 3 vòng](chong-doc/chong-tram-cam-3-vong.md) | 1044–1053 |
+| [Ngộ độc thuốc an thần gây ngủ](chong-doc/an-than-gay-ngu.md) | 1084–1093 |
+| [Flumazenil](chong-doc/flumazenil.md) | 1094–1098 |
+| [Benzodiazepin (thuốc giải)](chong-doc/benzodiazepin-thuoc-giai.md) | 1135–1142 |
+| [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
+| [Fomepizol (4-methylpyrazol)](chong-doc/fomepizol.md) | 1435–1439 |
+| [Ethanol làm thuốc giải độc](chong-doc/ethanol-giai-doc.md) | 1440–1443 |
+| [Ngộ độc thuốc trừ sâu phospho hữu cơ và carbamat](chong-doc/phospho-huu-co-carbamat.md) | 1486–1502 |
+| [Atropin](chong-doc/atropin.md) | 1503–1507 |
+| [Pralidoxim (2-PAM)](chong-doc/pralidoxim.md) | 1508–1513 |
+| [Rắn độc và thằn lằn độc bản địa Bắc Mỹ](chong-doc/ran-doc-bac-my.md) | 1617–1626 |
+| [Kháng nọc rắn Bắc Mỹ](chong-doc/khang-noc-ran-bac-my.md) | 1627–1632 |
+| [Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)](chong-doc/ran-doc-ngoai-lai.md) | 1633–1638 |
+| [Ngộ độc khí carbon monoxid (CO)](chong-doc/carbon-monoxid.md) | 1663–1675 |
+| [Oxy cao áp (HBO)](chong-doc/oxy-cao-ap.md) | 1676–1683 |
+| [Ngộ độc xyanua và hydro sulfid (H2S)](chong-doc/xyanua-hydro-sulfid.md) | 1684–1693 |
+| [Hydroxocobalamin (vitamin B12a)](chong-doc/hydroxocobalamin.md) | 1694–1697 |
+| [Nitrit (amyl, natri) và natri thiosulfat](chong-doc/nitrit-natri-thiosulfat.md) | 1698–1702 |
+
+## Truyền nhiễm
+
+Chưa có tài liệu.
