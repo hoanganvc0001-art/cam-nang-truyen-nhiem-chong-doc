@@ -34,6 +34,9 @@ hide:
 <a class="the" href="chong-doc/ethanol-giai-doc/" data-loc="cd dd"><span class="ten">Ethanol làm thuốc giải độc</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1440–1443</span></a>
 <a class="the" href="chong-doc/carbon-monoxid/" data-loc="cd dd"><span class="ten">Ngộ độc khí carbon monoxid (CO)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1663–1675</span></a>
 <a class="the" href="chong-doc/oxy-cao-ap/" data-loc="cd dd"><span class="ten">Oxy cao áp (HBO)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1676–1683</span></a>
+<a class="the" href="chong-doc/xyanua-hydro-sulfid/" data-loc="cd dd"><span class="ten">Ngộ độc xyanua và hydro sulfid (H2S)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1684–1693</span></a>
+<a class="the" href="chong-doc/hydroxocobalamin/" data-loc="cd dd"><span class="ten">Hydroxocobalamin (vitamin B12a)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1694–1697</span></a>
+<a class="the" href="chong-doc/nitrit-natri-thiosulfat/" data-loc="cd dd"><span class="ten">Nitrit (amyl, natri) và natri thiosulfat</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1698–1702</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -41,6 +44,9 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/xyanua-hydro-sulfid/">Ngộ độc xyanua và hydro sulfid (H2S)</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/hydroxocobalamin/">Hydroxocobalamin (vitamin B12a)</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/nitrit-natri-thiosulfat/">Nitrit (amyl, natri) và natri thiosulfat</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/carbon-monoxid/">Ngộ độc khí carbon monoxid (CO)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/oxy-cao-ap/">Oxy cao áp (HBO)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/ruou-doc/">Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol</a> <small>· 15/12/2026</small></li>
