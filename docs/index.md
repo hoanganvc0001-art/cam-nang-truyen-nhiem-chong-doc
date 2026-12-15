@@ -52,6 +52,8 @@ hide:
 <a class="the" href="chong-doc/glucagon/" data-loc="cd dd"><span class="ten">Glucagon</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 941–944</span></a>
 <a class="the" href="chong-doc/chen-kenh-canxi/" data-loc="cd dd"><span class="ten">Ngộ độc thuốc chẹn kênh calci</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 945–952</span></a>
 <a class="the" href="chong-doc/insulin-lieu-cao/" data-loc="cd dd"><span class="ten">Insulin liều cao</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 953–958</span></a>
+<a class="the" href="chong-doc/digoxin-glycosid-tim/" data-loc="cd dd"><span class="ten">Ngộ độc digoxin và glycosid tim</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 969–976</span></a>
+<a class="the" href="chong-doc/khang-the-fab-digoxin/" data-loc="cd dd"><span class="ten">Kháng thể Fab đặc hiệu digoxin</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 977–984</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -59,6 +61,8 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/digoxin-glycosid-tim/">Ngộ độc digoxin và glycosid tim</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/khang-the-fab-digoxin/">Kháng thể Fab đặc hiệu digoxin</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/chen-beta/">Ngộ độc thuốc chẹn beta</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/glucagon/">Glucagon</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/chen-kenh-canxi/">Ngộ độc thuốc chẹn kênh calci</a> <small>· 15/12/2026</small></li>
