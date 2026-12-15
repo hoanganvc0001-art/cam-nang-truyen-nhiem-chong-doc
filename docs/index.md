@@ -32,6 +32,8 @@ hide:
 <a class="the" href="chong-doc/ruou-doc/" data-loc="cd dd"><span class="ten">Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1420–1434</span></a>
 <a class="the" href="chong-doc/fomepizol/" data-loc="cd dd"><span class="ten">Fomepizol (4-methylpyrazol)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1435–1439</span></a>
 <a class="the" href="chong-doc/ethanol-giai-doc/" data-loc="cd dd"><span class="ten">Ethanol làm thuốc giải độc</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1440–1443</span></a>
+<a class="the" href="chong-doc/carbon-monoxid/" data-loc="cd dd"><span class="ten">Ngộ độc khí carbon monoxid (CO)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1663–1675</span></a>
+<a class="the" href="chong-doc/oxy-cao-ap/" data-loc="cd dd"><span class="ten">Oxy cao áp (HBO)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1676–1683</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -39,6 +41,8 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/carbon-monoxid/">Ngộ độc khí carbon monoxid (CO)</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/oxy-cao-ap/">Oxy cao áp (HBO)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/ruou-doc/">Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/fomepizol/">Fomepizol (4-methylpyrazol)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/ethanol-giai-doc/">Ethanol làm thuốc giải độc</a> <small>· 15/12/2026</small></li>
