@@ -7,10 +7,12 @@ import base64
 import datetime
 import hashlib
 import html
+import json
 import logging
 import os
 import re
 import subprocess
+import unicodedata
 
 import markdown as md_lib
 from mkdocs.exceptions import PluginError
@@ -77,6 +79,61 @@ def on_page_markdown(markdown, page, config, files, **kw):
     return markdown + '\n\n<p class="bien-soan">Biên soạn: JSP · Cập nhật {}</p>\n'.format(ngay_vn)
 
 
+TIM = []  # chỉ mục tìm kiếm riêng: mỗi đề mục của bài là một mục
+
+
+def chu_tron(h):
+    h = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', ' ', h, flags=re.S)
+    h = re.sub(r'<button\b[^>]*>.*?</button>', ' ', h, flags=re.S)
+    h = re.sub(r'<[^>]+>', ' ', h)
+    return unicodedata.normalize("NFC", re.sub(r'\s+', ' ', html.unescape(h)).strip())
+
+
+@event_priority(100)  # chạy trước encryptcontent, lúc HTML còn chưa mã hoá
+def on_page_content(html_bai, page, config, files, **kw):
+    if not la_bai(page):
+        return html_bai
+    ten = chu_tron(page.title or "")
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', html_bai, flags=re.S)
+    if m:
+        ten = chu_tron(m.group(1))
+    tieu = list(re.finditer(r'<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>', html_bai, flags=re.S))
+    dau = m.end() if m else 0
+    phan = [("", "", html_bai[dau:tieu[0].start()] if tieu else html_bai[dau:])]
+    for i, t in enumerate(tieu):
+        cuoi = tieu[i + 1].start() if i + 1 < len(tieu) else len(html_bai)
+        phan.append((t.group(2), chu_tron(t.group(3)), html_bai[t.end():cuoi]))
+    for neo, de_muc, than in phan:
+        chu = chu_tron(than)
+        if chu or de_muc:
+            TIM.append({"u": page.url + ("#" + neo if neo else ""), "t": ten, "h": de_muc, "x": chu})
+    return html_bai
+
+
+def ghi_chi_muc_tim(config):
+    # Mã hoá AES-256-GCM, khoá dẫn từ mật khẩu (PBKDF2-SHA256): chỉ máy đã mở khoá mới đọc được
+    from Crypto.Cipher import AES
+    from Crypto.Hash import SHA256
+    from Crypto.Protocol.KDF import PBKDF2
+    from Crypto.Random import get_random_bytes
+    vong = 100000
+    muoi, iv = get_random_bytes(16), get_random_bytes(12)
+    khoa = PBKDF2(os.environ.get("SITE_PASSWORD", ""), muoi, 32, count=vong, hmac_hash_module=SHA256)
+    ma, the = AES.new(khoa, AES.MODE_GCM, nonce=iv).encrypt_and_digest(
+        json.dumps(TIM, ensure_ascii=False).encode("utf-8"))
+    b64 = lambda b: base64.b64encode(b).decode()
+    dich = os.path.join(config["site_dir"], "search", "tim.json")
+    os.makedirs(os.path.dirname(dich), exist_ok=True)
+    with open(dich, "w", encoding="utf-8") as f:
+        json.dump({"n": vong, "s": b64(muoi), "i": b64(iv), "c": b64(ma + the)}, f)
+    log.info("Chỉ mục tìm kiếm: %d đề mục", len(TIM))
+
+
+def on_pre_build(config, **kw):
+    TIM.clear()
+    BAI.clear()
+
+
 CSS_PDF = """
 @page {
   size: A4; font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; margin: 18mm 16mm 20mm 16mm;
@@ -123,6 +180,7 @@ def bo_link_noi_bo(h):
 
 
 def on_post_build(config, **kw):
+    ghi_chi_muc_tim(config)
     if not BAI:
         return
     try:

@@ -23,10 +23,11 @@ theme:
     - navigation.top
     - navigation.indexes
     - toc.follow
-    - search.suggest
-    - search.highlight
     - content.tooltips
 
+# Tìm kiếm: ô tìm ở trang chủ (assets/js/app.js) đọc chỉ mục mã hoá search/tim.json do hooks/jsp.py tạo.
+# Ô tìm của Material bị ẩn (byt.css): encryptcontent xoá hết bài khỏi search_index.json nên ô đó luôn rỗng.
+# Vẫn giữ plugin search vì encryptcontent cảnh báo (hỏng --strict) khi thiếu nó.
 plugins:
   - search:
       lang: vi
@@ -81,4 +82,7 @@ nav:
       - truyen-nhiem/index.md
   - Chống độc:
       - chong-doc/index.md
+      - Tài liệu tham khảo:
+          - Ngộ độc paracetamol: chong-doc/paracetamol.md
+          - N-acetylcystein (NAC): chong-doc/n-acetylcystein.md
   - Hướng dẫn cập nhật: huong-dan.md

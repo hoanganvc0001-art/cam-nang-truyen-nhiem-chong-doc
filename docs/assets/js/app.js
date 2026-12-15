@@ -1,7 +1,54 @@
 // Tìm kiếm không dấu + chip lọc ở trang chủ; nút hiện câu gốc tiếng Anh ở từng bài.
 (function () {
   const bo = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const gocSite = () => new URL('../../', document.querySelector('script[src*="app.js"]').src);
   let chiMuc = null;
+
+  // Chỉ mục tìm kiếm (search/tim.json) được mã hoá bằng mật khẩu; dùng mật khẩu đã nhớ trên máy sau khi mở khoá
+  function napChiMuc() {
+    if (chiMuc) return chiMuc;
+    const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    let mk = '';
+    try { mk = (JSON.parse(localStorage.getItem('encryptcontent_credentials') || sessionStorage.getItem('encryptcontent_credentials')) || {}).password || ''; } catch (e) {}
+    if (!mk || !window.crypto || !crypto.subtle) return Promise.resolve(null);
+    chiMuc = fetch(new URL('search/tim.json', gocSite())).then(r => r.json()).then(async d => {
+      const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(mk), 'PBKDF2', false, ['deriveKey']);
+      const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(d.s), iterations: d.n, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const ro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(d.i) }, k, b(d.c));
+      return JSON.parse(new TextDecoder().decode(ro)).map(m => ({ ...m, bt: bo(m.t), bh: bo(m.h), bx: bo(m.x) }));
+    }).catch(() => { chiMuc = null; return null; });
+    return chiMuc;
+  }
+
+  // Đoạn trích quanh từ khoá đầu tiên, tô đậm mọi từ khoá (bo() giữ nguyên độ dài chuỗi NFC)
+  function trich(x, bx, tu) {
+    let p = -1;
+    tu.forEach(t => { const i = bx.indexOf(t); if (i >= 0 && (p < 0 || i < p)) p = i; });
+    const a = Math.max(0, p - 50), z = Math.min(x.length, (p < 0 ? 0 : p) + 130);
+    const s = x.slice(a, z), bs = bx.slice(a, z);
+    const dau = [];
+    tu.forEach(t => { let i = bs.indexOf(t); while (i >= 0) { dau.push([i, i + t.length]); i = bs.indexOf(t, i + t.length); } });
+    dau.sort((m, n) => m[0] - n[0]);
+    let kq = '', c = 0;
+    dau.forEach(([i, j]) => { if (i < c) return; kq += esc(s.slice(c, i)) + '<mark>' + esc(s.slice(i, j)) + '</mark>'; c = j; });
+    kq += esc(s.slice(c));
+    return (a > 0 ? '…' : '') + kq + (z < x.length ? '…' : '');
+  }
+
+  function timKiem(ds, q) {
+    const tu = q.split(/\s+/).filter(Boolean);
+    const kq = [];
+    ds.forEach(m => {
+      const tat = m.bt + ' ' + m.bh + ' ' + m.bx;
+      if (!tu.every(t => tat.includes(t))) return;
+      let d = 0;
+      tu.forEach(t => { if (m.bt.includes(t)) d += 10; if (m.bh.includes(t)) d += 6; if (m.bx.includes(t)) d += 1; });
+      if (m.bh.includes(q) || m.bt.includes(q)) d += 8;
+      kq.push({ m, d });
+    });
+    return { tu, kq: kq.sort((a, b) => b.d - a.d) };
+  }
 
   function trangChu() {
     const o = document.getElementById('tim-o');
@@ -11,30 +58,64 @@
     const trong = document.querySelector('.trong');
     const chips = [...document.querySelectorAll('.chip')];
     let loc = 'tat-ca';
-    // Ghép toàn văn từ chỉ mục tìm kiếm để tìm cả trong nội dung bài
-    const goc = new URL(document.querySelector('script[src*="app.js"]').src, location.href);
-    const idx = new URL('../../search/search_index.json', goc);
-    const nap = chiMuc ? Promise.resolve(chiMuc) : fetch(idx).then(r => r.json()).then(j => (chiMuc = j)).catch(() => null);
-    nap.then(j => {
+    // Hộp xem trước kết quả ngay dưới ô tìm
+    const hop = document.createElement('div');
+    hop.className = 'tim-kq';
+    hop.id = 'tim-kq';
+    hop.hidden = true;
+    hop.setAttribute('role', 'listbox');
+    o.setAttribute('aria-controls', 'tim-kq');
+    o.after(hop);
+    let ds = null;
+    // Ghép toàn văn từng bài vào thẻ để lọc thẻ theo cả nội dung
+    Promise.resolve(napChiMuc()).then(j => {
       if (!j) return;
+      ds = j;
       the.forEach(t => {
         const href = new URL(t.getAttribute('href'), location.href).pathname;
-        const txt = j.docs.filter(d => new URL(d.location, idx.href.replace('search/search_index.json', '')).pathname === href).map(d => d.title + ' ' + d.text).join(' ');
-        t.dataset.tv = bo(txt.replace(/<[^>]+>/g, ' '));
+        t.dataset.tv = j.filter(m => new URL(m.u, gocSite()).pathname === href).map(m => m.bh + ' ' + m.bx).join(' ');
       });
       chay();
     });
+    function xemTruoc(q) {
+      if (q.length < 2) { hop.hidden = true; hop.innerHTML = ''; return; }
+      if (!ds) {
+        hop.innerHTML = '<p class="tim-kq-trong">Đang tải chỉ mục… (cần mở khoá bằng mật khẩu trước)</p>';
+        hop.hidden = false;
+        return;
+      }
+      const { tu, kq } = timKiem(ds, q);
+      if (!kq.length) {
+        hop.innerHTML = '<p class="tim-kq-trong">Không thấy đề mục nào có “' + esc(o.value.trim()) + '”</p>';
+      } else {
+        const bai = new Set(kq.map(k => k.m.u.split('#')[0]));
+        hop.innerHTML = '<p class="tim-kq-dem">' + kq.length + ' đề mục trong ' + bai.size + ' bài</p>' +
+          kq.slice(0, 12).map(({ m }) => '<a class="kq" role="option" href="' + esc(new URL(m.u, gocSite()).href) + '">' +
+            '<span class="kq-bai">' + esc(m.t) + '</span>' +
+            (m.h ? '<span class="kq-muc">' + trich(m.h, m.bh, tu) + '</span>' : '') +
+            '<span class="kq-trich">' + trich(m.x, m.bx, tu) + '</span></a>').join('') +
+          (kq.length > 12 ? '<p class="tim-kq-dem">Gõ thêm chữ để thu hẹp, còn ' + (kq.length - 12) + ' đề mục nữa</p>' : '');
+      }
+      hop.hidden = false;
+    }
     function chay() {
       const q = bo(o.value.trim());
       let n = 0;
       the.forEach(t => {
-        const hop = (loc === 'tat-ca' || (t.dataset.loc || '').split(' ').includes(loc)) && (!q || bo(t.textContent).includes(q) || (t.dataset.tv || '').includes(q));
+        const hop = (loc === 'tat-ca' || (t.dataset.loc || '').split(' ').includes(loc)) && (!q || q.split(/\s+/).every(w => bo(t.textContent).includes(w) || (t.dataset.tv || '').includes(w)));
         t.style.display = hop ? '' : 'none';
         if (hop) n++;
       });
       if (trong) trong.style.display = n ? 'none' : 'block';
+      xemTruoc(q);
     }
     o.addEventListener('input', chay);
+    o.addEventListener('focus', () => { if (o.value.trim().length >= 2) chay(); });
+    o.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { hop.hidden = true; }
+      if (e.key === 'Enter') { const a = hop.querySelector('a.kq'); if (a && !hop.hidden) { e.preventDefault(); a.click(); } }
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.tim')) hop.hidden = true; });
     chips.forEach(c => c.addEventListener('click', () => {
       loc = c.dataset.loc;
       chips.forEach(x => x.setAttribute('aria-pressed', x === c));

@@ -19,6 +19,19 @@
 .tim{position:sticky;top:2.4rem;z-index:3;background:#fff;padding:.6rem 0}
 .tim input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.85rem 1rem;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);outline:none}
 .tim input:focus{border-color:var(--blue)}
+/* Ẩn ô tìm của Material (chỉ mục của nó rỗng vì bài đã mã hoá); dùng ô tìm ở trang chủ */
+.md-search,.md-header label[for="__search"]{display:none}
+/* Xem trước kết quả khi gõ */
+.tim-kq{position:absolute;left:0;right:0;top:100%;margin-top:-.3rem;max-height:65vh;overflow-y:auto;background:#fff;border:2px solid var(--blue);border-radius:12px;box-shadow:0 8px 24px rgba(4,44,83,.18);padding:.3rem}
+.tim-kq[hidden]{display:none}
+.md-typeset .tim-kq a.kq{display:block;padding:.55rem .7rem;border-radius:8px;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--bg)}
+.md-typeset .tim-kq a.kq:last-of-type{border-bottom:0}
+.md-typeset .tim-kq a.kq:hover,.md-typeset .tim-kq a.kq:focus{background:var(--bg)}
+.tim-kq .kq-bai{display:block;font-size:.68rem;color:var(--blue);text-transform:uppercase;letter-spacing:.02em}
+.tim-kq .kq-muc{display:block;font-weight:600;font-size:.85rem;margin:.1rem 0}
+.tim-kq .kq-trich{display:block;font-size:.75rem;line-height:1.45;color:#3b5672}
+.tim-kq mark{background:#ffe48a;color:inherit;padding:0 .05em;border-radius:2px}
+.md-typeset .tim-kq-dem,.md-typeset .tim-kq-trong{margin:.3rem .7rem;font-size:.72rem;color:#5b7189}
 
 /* Chip lọc */
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .8rem}
