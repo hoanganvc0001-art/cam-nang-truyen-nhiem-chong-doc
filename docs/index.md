@@ -24,6 +24,8 @@ hide:
 
 <div class="the-luoi">
 <!-- Thẻ bài: thêm khi có bài dịch từ tài liệu đã upload -->
+<a class="the" href="chong-doc/paracetamol/" data-loc="cd dd"><span class="ten">Ngộ độc paracetamol (acetaminophen)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 472–491</span></a>
+<a class="the" href="chong-doc/n-acetylcystein/" data-loc="cd dd"><span class="ten">N-acetylcystein (NAC)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 492–500</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -31,5 +33,7 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/paracetamol/">Ngộ độc paracetamol (acetaminophen)</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/n-acetylcystein/">N-acetylcystein (NAC)</a> <small>· 15/12/2026</small></li>
 </ul>
 

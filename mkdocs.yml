@@ -81,4 +81,7 @@ nav:
       - truyen-nhiem/index.md
   - Chống độc:
       - chong-doc/index.md
+      - Tài liệu tham khảo:
+          - Ngộ độc paracetamol: chong-doc/paracetamol.md
+          - N-acetylcystein (NAC): chong-doc/n-acetylcystein.md
   - Hướng dẫn cập nhật: huong-dan.md
