@@ -40,6 +40,8 @@ hide:
 <a class="the" href="chong-doc/ran-doc-bac-my/" data-loc="cd dd"><span class="ten">Rắn độc và thằn lằn độc bản địa Bắc Mỹ</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1617–1626</span></a>
 <a class="the" href="chong-doc/khang-noc-ran-bac-my/" data-loc="cd dd"><span class="ten">Kháng nọc rắn Bắc Mỹ</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1627–1632</span></a>
 <a class="the" href="chong-doc/ran-doc-ngoai-lai/" data-loc="cd dd"><span class="ten">Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1633–1638</span></a>
+<a class="the" href="chong-doc/salicylat/" data-loc="cd dd"><span class="ten">Ngộ độc salicylat (aspirin, methyl salicylat)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 555–566</span></a>
+<a class="the" href="chong-doc/natri-bicarbonat/" data-loc="cd dd"><span class="ten">Natri bicarbonat</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 567–573</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -47,6 +49,8 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/salicylat/">Ngộ độc salicylat (aspirin, methyl salicylat)</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/natri-bicarbonat/">Natri bicarbonat</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/ran-doc-bac-my/">Rắn độc và thằn lằn độc bản địa Bắc Mỹ</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/khang-noc-ran-bac-my/">Kháng nọc rắn Bắc Mỹ</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/ran-doc-ngoai-lai/">Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)</a> <small>· 15/12/2026</small></li>
