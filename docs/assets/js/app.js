@@ -75,17 +75,28 @@
         return;
       }
       const { tu, kq } = timKiem(ds, q);
-      // Gộp theo bài: mỗi bài một dòng, chỉ hiện tên bài, xếp theo điểm cao nhất
+      // Gộp theo bài: mỗi bài đúng một dòng, chỉ hiện tên bài (không hiện đoạn trích bên trong).
+      // Nếu từ khoá trùng tên một mục trong bài (mà không trùng tên bài) thì dẫn thẳng tới mục đó và ghi tên mục.
       const bai = new Map();
-      kq.forEach(({ m, d }) => { const u = m.u.split('#')[0]; if (!bai.has(u)) bai.set(u, { m, d }); });
-      if (!bai.size) {
+      kq.forEach(({ m }) => {
+        const u = m.u.split('#')[0];
+        const trungTen = tu.every(t => m.bt.includes(t));
+        const trungMuc = !trungTen && m.h && tu.every(t => m.bh.includes(t));
+        const cu = bai.get(u);
+        if (!cu) bai.set(u, { m, trungTen, muc: trungMuc ? m : null });
+        else { if (trungTen) cu.trungTen = true; if (trungMuc && !cu.muc) cu.muc = m; }
+      });
+      const ds2 = [...bai.entries()].sort((a, b) => (b[1].trungTen - a[1].trungTen) || (!!b[1].muc - !!a[1].muc));
+      if (!ds2.length) {
         hop.innerHTML = '<p class="tim-kq-trong">Chưa tìm thấy bài nào có “' + esc(o.value.trim()) + '”. Thử từ khác hoặc gõ ngắn hơn.</p>';
       } else {
-        hop.innerHTML = '<p class="tim-kq-dem">' + bai.size + ' bài phù hợp</p>' +
-          [...bai.entries()].map(([u, { m }]) => {
+        hop.innerHTML = '<p class="tim-kq-dem">' + ds2.length + ' bài phù hợp</p>' +
+          ds2.map(([u, b]) => {
             const muc = MUC.find(x => u.startsWith(x[0])) || ['', 'Khác', 'khac'];
-            return '<a class="kq kq-' + muc[2] + '" role="option" href="' + esc(new URL(u, gocSite()).href) + '">' +
-              '<span class="kq-ten">' + trich(m.t, m.bt, tu) + '</span>' +
+            const dich = !b.trungTen && b.muc ? b.muc.u : u;
+            return '<a class="kq kq-' + muc[2] + '" role="option" href="' + esc(new URL(dich, gocSite()).href) + '">' +
+              '<span class="kq-chu"><span class="kq-ten">' + trich(b.m.t, b.m.bt, tu) + '</span>' +
+              (!b.trungTen && b.muc ? '<span class="kq-muc">Mục: ' + trich(b.muc.h, b.muc.bh, tu) + '</span>' : '') + '</span>' +
               '<span class="kq-nhan">' + muc[1] + '</span></a>';
           }).join('');
       }
@@ -207,7 +218,37 @@
     document.body.append(hop);
   }
 
-  const chayHet = () => { nutCoChu(); trangChu(); cauGoc(); nutQR(); nutTim(); };
+  // Mục lục từng bài: hộp "Mục lục" đầu bài + nút nổi mở bảng mục lục (dùng được trên điện thoại)
+  function mucLuc() {
+    const nd = document.querySelector('.md-content__inner');
+    if (nd && nd.querySelector('.muc-luc')) return;
+    // Trang mới (điều hướng tức thì): bỏ nút/bảng của trang trước
+    document.querySelectorAll('.nut-ml, .ml-nen').forEach(x => x.remove());
+    if (!nd || document.querySelector('.tc-dau') || !nd.querySelector('.nut-qr')) return;
+    const tieu = [...nd.querySelectorAll('h2[id], h3[id]')].filter(h => !h.closest('.muc-luc, .nguon-bai'));
+    if (tieu.length < 2) return;
+    const ten = h => [...h.childNodes].filter(n => !(n.classList && n.classList.contains('headerlink'))).map(n => n.textContent).join('').trim();
+    const ds = '<ol>' + tieu.map(h => '<li class="ml-' + h.tagName.toLowerCase() + '"><a href="#' + encodeURIComponent(h.id) + '">' + esc(ten(h)) + '</a></li>').join('') + '</ol>';
+    const hop = document.createElement('details');
+    hop.className = 'muc-luc';
+    hop.innerHTML = '<summary>Mục lục <small>(' + tieu.filter(h => h.tagName === 'H2').length + ' mục)</small></summary>' + ds;
+    const tt = nd.querySelector('.admonition.tomtat, details.tomtat');
+    if (tt) tt.after(hop); else (nd.querySelector('h1') || nd.firstChild).after(hop);
+    // Nút nổi
+    const nut = document.createElement('button');
+    nut.type = 'button'; nut.className = 'nut-ml'; nut.setAttribute('aria-label', 'Mục lục');
+    nut.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z"/></svg><span>Mục lục</span>';
+    const bang = document.createElement('div');
+    bang.className = 'ml-nen'; bang.hidden = true;
+    bang.innerHTML = '<div class="ml-bang" role="dialog" aria-label="Mục lục"><div class="ml-dau"><b>Mục lục</b><button type="button" class="ml-dong" aria-label="Đóng">✕</button></div>' + ds + '</div>';
+    const dong = () => { bang.hidden = true; };
+    nut.addEventListener('click', () => { bang.hidden = false; });
+    bang.addEventListener('click', e => { if (e.target === bang || e.target.closest('.ml-dong') || e.target.closest('a')) dong(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') dong(); });
+    document.body.append(nut, bang);
+  }
+
+  const chayHet = () => { nutCoChu(); mucLuc(); trangChu(); cauGoc(); nutQR(); nutTim(); };
   if (window.document$) document$.subscribe(chayHet); else document.addEventListener('DOMContentLoaded', chayHet);
   // Nội dung được giải mã sau khi nhập mật khẩu: chạy lại khi phần bài thay đổi
   const theoDoi = new MutationObserver(chayHet);

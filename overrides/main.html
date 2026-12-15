@@ -27,5 +27,5 @@
 {% endblock %}
 {% block scripts %}
   {{ super() }}
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('{{ 'sw.js' | url }}')}</script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('{{ 'sw.js' | url }}',{updateViaCache:'none'})}</script>
 {% endblock %}
