@@ -25,6 +25,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc digoxin và glycosid tim](chong-doc/digoxin-glycosid-tim.md) | 969–976 |
 | [Kháng thể Fab đặc hiệu digoxin](chong-doc/khang-the-fab-digoxin.md) | 977–984 |
 | [Ngộ độc thuốc chống trầm cảm 3 vòng](chong-doc/chong-tram-cam-3-vong.md) | 1044–1053 |
+| [Ngộ độc lithi](chong-doc/lithi.md) | 1065–1071 |
 | [Ngộ độc thuốc an thần gây ngủ](chong-doc/an-than-gay-ngu.md) | 1084–1093 |
 | [Flumazenil](chong-doc/flumazenil.md) | 1094–1098 |
 | [Benzodiazepin (thuốc giải)](chong-doc/benzodiazepin-thuoc-giai.md) | 1135–1142 |
