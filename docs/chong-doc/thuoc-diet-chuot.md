@@ -4,6 +4,7 @@
 
 !!! tomtat "Tóm tắt 30 giây"
     - **Phosphid nhôm, kẽm**: xem bài riêng [Ngộ độc phosphid nhôm, phosphid kẽm và khí phosphin](phosphid-nhom-kem.md)
+    - **Thuốc chuột chống đông** (brodifacoum, "siêu warfarin"): xem [Ngộ độc thuốc chống đông, vitamin K1](thuoc-chong-dong-vitamin-k.md)
     - **Fluoroacetat** (hợp chất 1080, 1081): chặn chu trình Krebs; nôn, kích động, **co giật, tụt huyết áp**, hạ calci, QT dài; tử vong trong 72 giờ. **Ethanol** (giữ 100 mg/dL), **bù calci, kali** tích cực <span class="tr">(tr. 1533–1534)</span>
     - **Strychnin** (hạt mã tiền): co cứng cơ toàn thân khi **còn tỉnh**, khởi phát 15–60 phút; **benzodiazepin**, giảm kích thích, giãn cơ không khử cực; **không dùng succinylcholin** <span class="tr">(tr. 1536–1538)</span>
     - **Phospho trắng**: nôn máu, phân, chất nôn có thể **phát sáng, bốc khói**; sau đó **suy gan** (vùng 1), rối loạn điện giải; rửa dạ dày cẩn thận (nguy cơ cháy); NAC hợp lý <span class="tr">(tr. 1529–1531)</span>
