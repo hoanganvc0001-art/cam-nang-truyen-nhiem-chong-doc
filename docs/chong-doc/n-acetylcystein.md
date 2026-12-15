@@ -39,7 +39,7 @@ NAC là hợp chất có nhóm thiol (R-SH). NAC làm tăng cystein nội bào b
 NAC ngăn hiệu quả độc tính gan nếu được dùng trước khi dự trữ GSH giảm còn 30% mức bình thường, mức này đạt khoảng 6 đến 8 giờ sau khi uống liều độc <span class="tr">(tr. 492)</span>.
 { .vi }
 
-N-Acetylcysteine effectively prevents APAP-induced hepatotoxicity if it is administered before GSH stores are depleted to 30% of normal.
+"…before GSH stores are depleted to 30% of normal."
 { .goc }
 
 - Ở vai trò phòng ngừa, NAC chủ yếu là tiền chất tổng hợp GSH. Cystein là yếu tố giới hạn tốc độ tổng hợp GSH <span class="tr">(tr. 492)</span>
@@ -156,7 +156,7 @@ Dung dịch NAC TM ưu trương (2.600 mOsm/L), tương hợp với G5%, NaCl 0,
 Trong quá liều cấp, bắt đầu NAC nếu [APAP] huyết thanh nằm trên hoặc cao hơn đường điều trị của toán đồ Rumack-Matthew, hoặc bệnh sử gợi ý uống cấp từ 150 mg/kg trở lên và không có kết quả xét nghiệm trong vòng 8 giờ sau uống <span class="tr">(tr. 494)</span>.
 { .vi }
 
-In acute overdose, treatment with NAC should be initiated if the serum [APAP] is plotted on or above the treatment line on the Rumack-Matthew nomogram or the patient's history suggests an acute APAP ingestion of 150 mg/kg or greater and the results of blood tests will not be available within 8 hours of ingestion.
+"…an acute APAP ingestion of 150 mg/kg or greater…"
 { .goc }
 
 - Uống mạn tính: bắt đầu NAC nếu AST trên mức bình thường **hoặc** [APAP] cao hơn mong đợi so với liều và thời gian <span class="tr">(tr. 494)</span>
@@ -219,7 +219,7 @@ Không ngừng NAC vì phản ứng nhẹ: điều trị thiếu NAC liên quan 
 Liều nạp 150 mg/kg (tối đa 15 g) trong 200 mL G5% truyền 60 phút, tiếp 50 mg/kg (tối đa 5 g) trong 500 mL G5% truyền 4 giờ, tiếp 100 mg/kg (tối đa 10 g) trong 1.000 mL G5% truyền 16 giờ (6,25 mg/kg/giờ) <span class="tr">(tr. 495)</span>.
 { .vi }
 
-The standard IV NAC protocol is a loading dose of 150 mg/kg up to a maximum of 15 g ... infused over 60 minutes followed by ... 50 mg/kg up to a maximum of 5 g ... over 4 hours followed by ... 100 mg/kg up to a maximum of 10 g ... over 16 hours (6.25 mg/kg/h).
+"…150 mg/kg… over 60 minutes… 50 mg/kg… over 4 hours… 100 mg/kg… over 16 hours"
 { .goc }
 
 ### Phác đồ uống (dung dịch hoặc viên sủi)
@@ -227,7 +227,7 @@ The standard IV NAC protocol is a loading dose of 150 mg/kg up to a maximum of 1
 Liều nạp 140 mg/kg uống hoặc qua sonde; 4 giờ sau cho 70 mg/kg mỗi 4 giờ, thêm 17 liều, tổng 1.330 mg/kg <span class="tr">(tr. 495)</span>.
 { .vi }
 
-The patient should receive a 140-mg/kg loading dose ... Starting 4 hours after the loading dose, 70 mg/kg should be given every 4 hours, for an additional 17 doses, for a total dose of 1,330 mg/kg.
+"…70 mg/kg should be given every 4 hours, for an additional 17 doses…"
 { .goc }
 
 - Dung dịch pha loãng thành 5%, có thể pha với nước ngọt cho dễ uống. Viên sủi hoà trong 150 mL hoặc 300 mL nước tuỳ liều <span class="tr">(tr. 495)</span>
@@ -329,17 +329,6 @@ Nguyên tắc: bắt đầu khi bệnh nhân có nguy cơ độc tính, tiếp t
 - Lọ NAC 20%, 30 mL, dùng một lần, pha loãng trước khi truyền TM <span class="tr">(tr. 497)</span>
 - Dung dịch uống lọ 10 mL nồng độ 10% và 20%, phải pha loãng trước khi uống <span class="tr">(tr. 497)</span>
 - Viên sủi 500 mg và 2,5 g, hoà nước trước khi uống <span class="tr">(tr. 497)</span>
-
-## Tóm tắt của chương
-
-- NAC là thuốc giải độc chính cho ngộ độc APAP
-- Khuyến cáo dùng NAC trong ngộ độc nấm chứa cyclopeptid (ví dụ *A. phalloides*), carbon tetraclorid và pulegon (dầu pennyroyal)
-- Bắt đầu NAC khi có nguy cơ độc tính đáng kể; ngừng khi hết nguy cơ và độc tính đã xảy ra đang hồi phục
-- Hiệu quả của NAC uống và TM về cơ bản tương đương
-- NAC TM có khoảng 18% nguy cơ phản ứng dạng phản vệ, đa số nhẹ; NAC uống có 20% nguy cơ nôn
-- Liều NAC cao hơn là hợp lý khi uống rất lớn hoặc [APAP] cao kéo dài
-
-<span class="tr">(tr. 497)</span>
 
 <div class="nguon-bai" markdown>
 **Nguồn:** Hendrickson RG, Howland MA. *A3 N-Acetylcysteine.* Trong: Nelson LS, Howland MA, Lewin NA, Smith SW và cs. *Goldfrank's Toxicologic Emergencies*, ấn bản 11. McGraw-Hill Education; 2019: tr. 492–500 · File: Tài liệu App tra cứu / Chống độc · Biên soạn: Claude · Duyệt: chưa

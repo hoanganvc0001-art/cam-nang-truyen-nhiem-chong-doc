@@ -137,7 +137,7 @@ Acetaminophen-induced hepatotoxicity is defined as a peak [AST] or [ALT] above 1
 Đường dùng ở Mỹ song song với đường gốc nhưng hạ thấp 25%: gọi là đường điều trị hay đường "150", bắt đầu 150 mcg/mL ở giờ 4 và kết thúc 4,7 mcg/mL ở giờ 24 <span class="tr">(tr. 476)</span>.
 { .vi }
 
-The lower line, subsequently referred to as the treatment line or 150 line, starts at a concentration of 150 mcg/mL at 4 hours following ingestion and ends at 4.7 mcg/mL 24 hours following the overdose.
+"…150 mcg/mL at 4 hours… 4.7 mcg/mL 24 hours following the overdose."
 { .goc }
 
 Hình toán đồ: xem hình 33–3, tr. 477.
@@ -203,7 +203,7 @@ Hình toán đồ: xem hình 33–3, tr. 477.
 Nếu AST bình thường, bệnh nhân được coi là có nguy cơ khi [APAP] từ 10 mcg/mL trở lên <span class="tr">(tr. 479)</span>.
 { .vi }
 
-If the AST is normal, then the patient is considered at risk if the [APAP] is 10 mcg/mL or above.
+"…at risk if the [APAP] is 10 mcg/mL or above."
 { .goc }
 
 - AST tăng: có nguy cơ, bất kể [APAP]
@@ -296,7 +296,7 @@ Chi tiết về NAC (dược lý, bảng liều theo cân nặng, xử trí ph�
 Hiệu quả của NAC gần như hoàn toàn nếu bắt đầu trong vòng 8 giờ sau quá liều cấp. Nguy cơ độc tính gan bắt đầu tăng từ giờ 6 với [APAP] > 600 mcg/mL và gần giờ 8 với [APAP] ngay trên đường điều trị; vì vậy bắt đầu NAC sớm nhất có thể sau giờ 4 và không trì hoãn quá 8 giờ <span class="tr">(tr. 482)</span>.
 { .vi }
 
-NAC therapy should be initiated as soon as possible after 4 hours and not delayed past 8 hours.
+"…not delayed past 8 hours."
 { .goc }
 
 - Tác dụng sau khi NAPQI đã gắn: đảo ngược oxy hoá NAPQI trên tế bào gan người in vitro; giảm tổn thương tế bào. Thử nghiệm ngẫu nhiên tiến cứu: ngay cả khi đã suy gan tối cấp, NAC TM giảm nhu cầu vận mạch, giảm phù não và tử vong, dù mức tổn thương gan không khác, gợi ý lợi ích chủ yếu ngoài gan. NAC duy trì dòng máu não khi phù não tốt hơn mannitol và tăng thông khí <span class="tr">(tr. 482)</span>
@@ -435,15 +435,6 @@ Tác giả khuyến cáo dùng MARS (nếu có) cho bệnh nhân suy gan tối c
 </div>
 
 <span class="tr">(tr. 484)</span>
-
-## Tóm tắt của chương
-
-- Quyết định điều trị quá liều APAP cấp: đặt **một** giá trị [APAP] lên toán đồ Rumack-Matthew cải biên, điều trị NAC nếu nằm trên đường điều trị "150"
-- Khuyến cáo NAC sau uống lặp lại quá liều nếu AST trên mức bình thường hoặc [APAP] còn phát hiện được
-- Tiêu chuẩn King's College xác định bệnh nhân tử vong cao, là chỉ định đánh giá ghép gan
-- Sau khi đã bắt đầu NAC, quyết định ngừng dựa trên AST và [APAP]: nguy cơ thấp ([APAP] không phát hiện, AST bình thường) và độc tính đã có đang hồi phục (AST giảm gần bình thường, không suy gan). Cách này có thể cho đợt NAC ngắn hơn hoặc dài hơn phác đồ truyền thống
-
-<span class="tr">(tr. 485)</span>
 
 <div class="nguon-bai" markdown>
 **Nguồn:** Hendrickson RG, McKeown NJ. *Chapter 33 Acetaminophen.* Trong: Nelson LS, Howland MA, Lewin NA, Smith SW và cs. *Goldfrank's Toxicologic Emergencies*, ấn bản 11. McGraw-Hill Education; 2019: tr. 472–491 · File: Tài liệu App tra cứu / Chống độc · Biên soạn: Claude · Duyệt: chưa
