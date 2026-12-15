@@ -29,6 +29,8 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
 | [Fomepizol (4-methylpyrazol)](chong-doc/fomepizol.md) | 1435–1439 |
 | [Ethanol làm thuốc giải độc](chong-doc/ethanol-giai-doc.md) | 1440–1443 |
+| [Ngộ độc thuốc diệt cỏ khác: glyphosat, glufosinat, 2,4-D, propanil](chong-doc/thuoc-diet-co.md) | 1471–1483 |
+| [Ngộ độc paraquat và diquat](chong-doc/paraquat-diquat.md) | 1473–1478 |
 | [Ngộ độc thuốc trừ sâu phospho hữu cơ và carbamat](chong-doc/phospho-huu-co-carbamat.md) | 1486–1502 |
 | [Atropin](chong-doc/atropin.md) | 1503–1507 |
 | [Pralidoxim (2-PAM)](chong-doc/pralidoxim.md) | 1508–1513 |
