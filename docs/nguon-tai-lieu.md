@@ -34,6 +34,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Benzodiazepin (thuốc giải)](chong-doc/benzodiazepin-thuoc-giai.md) | 1135–1142 |
 | [Ngộ độc asen (thạch tín)](chong-doc/asen.md) | 1237–1245 |
 | [Ngộ độc chì, thuốc thải độc chì (BAL, CaNa2EDTA, succimer)](chong-doc/chi.md) | 1292–1305 |
+| [Ngộ độc thuỷ ngân](chong-doc/thuy-ngan.md) | 1324–1330 |
 | [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
 | [Fomepizol (4-methylpyrazol)](chong-doc/fomepizol.md) | 1435–1439 |
 | [Ethanol làm thuốc giải độc](chong-doc/ethanol-giai-doc.md) | 1440–1443 |
