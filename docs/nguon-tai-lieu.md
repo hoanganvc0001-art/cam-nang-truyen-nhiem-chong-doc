@@ -29,11 +29,13 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
 | [Fomepizol (4-methylpyrazol)](chong-doc/fomepizol.md) | 1435–1439 |
 | [Ethanol làm thuốc giải độc](chong-doc/ethanol-giai-doc.md) | 1440–1443 |
+| [Ngộ độc phosphid nhôm, phosphid kẽm và khí phosphin](chong-doc/phosphid-nhom-kem.md) | 1457–1460 |
 | [Ngộ độc thuốc diệt cỏ khác: glyphosat, glufosinat, 2,4-D, propanil](chong-doc/thuoc-diet-co.md) | 1471–1483 |
 | [Ngộ độc paraquat và diquat](chong-doc/paraquat-diquat.md) | 1473–1478 |
 | [Ngộ độc thuốc trừ sâu phospho hữu cơ và carbamat](chong-doc/phospho-huu-co-carbamat.md) | 1486–1502 |
 | [Atropin](chong-doc/atropin.md) | 1503–1507 |
 | [Pralidoxim (2-PAM)](chong-doc/pralidoxim.md) | 1508–1513 |
+| [Ngộ độc thuốc trừ sâu clo hữu cơ và pyrethroid](chong-doc/clo-huu-co-pyrethroid.md) | 1514–1522 |
 | [Rắn độc và thằn lằn độc bản địa Bắc Mỹ](chong-doc/ran-doc-bac-my.md) | 1617–1626 |
 | [Kháng nọc rắn Bắc Mỹ](chong-doc/khang-noc-ran-bac-my.md) | 1627–1632 |
 | [Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)](chong-doc/ran-doc-ngoai-lai.md) | 1633–1638 |
