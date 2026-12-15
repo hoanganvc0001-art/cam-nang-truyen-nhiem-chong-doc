@@ -4,6 +4,8 @@
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const gocSite = () => new URL('../../', document.querySelector('script[src*="app.js"]').src);
   let chiMuc = null;
+  // Mục của bài theo đường dẫn: [tiền tố, nhãn, lớp màu]
+  const MUC = [['chong-doc/', 'Chống độc', 'cd'], ['truyen-nhiem/', 'Truyền nhiễm', 'tn']];
 
   // Chỉ mục tìm kiếm (search/tim.json) được mã hoá bằng mật khẩu; dùng mật khẩu đã nhớ trên máy sau khi mở khoá
   function napChiMuc() {
@@ -73,16 +75,19 @@
         return;
       }
       const { tu, kq } = timKiem(ds, q);
-      if (!kq.length) {
-        hop.innerHTML = '<p class="tim-kq-trong">Không thấy đề mục nào có “' + esc(o.value.trim()) + '”</p>';
+      // Gộp theo bài: mỗi bài một dòng, chỉ hiện tên bài, xếp theo điểm cao nhất
+      const bai = new Map();
+      kq.forEach(({ m, d }) => { const u = m.u.split('#')[0]; if (!bai.has(u)) bai.set(u, { m, d }); });
+      if (!bai.size) {
+        hop.innerHTML = '<p class="tim-kq-trong">Chưa tìm thấy bài nào có “' + esc(o.value.trim()) + '”. Thử từ khác hoặc gõ ngắn hơn.</p>';
       } else {
-        const bai = new Set(kq.map(k => k.m.u.split('#')[0]));
-        hop.innerHTML = '<p class="tim-kq-dem">' + kq.length + ' đề mục trong ' + bai.size + ' bài</p>' +
-          kq.slice(0, 20).map(({ m }) => '<a class="kq" role="option" href="' + esc(new URL(m.u, gocSite()).href) + '">' +
-            '<span class="kq-bai">' + esc(m.t) + '</span>' +
-            (m.h ? '<span class="kq-muc">' + trich(m.h, m.bh, tu) + '</span>' : '') +
-            '<span class="kq-trich">' + trich(m.x, m.bx, tu) + '</span></a>').join('') +
-          (kq.length > 20 ? '<p class="tim-kq-dem">Gõ thêm chữ để thu hẹp, còn ' + (kq.length - 20) + ' đề mục nữa</p>' : '');
+        hop.innerHTML = '<p class="tim-kq-dem">' + bai.size + ' bài phù hợp</p>' +
+          [...bai.entries()].map(([u, { m }]) => {
+            const muc = MUC.find(x => u.startsWith(x[0])) || ['', 'Khác', 'khac'];
+            return '<a class="kq kq-' + muc[2] + '" role="option" href="' + esc(new URL(u, gocSite()).href) + '">' +
+              '<span class="kq-ten">' + trich(m.t, m.bt, tu) + '</span>' +
+              '<span class="kq-nhan">' + muc[1] + '</span></a>';
+          }).join('');
       }
       hop.hidden = false;
     }
@@ -179,7 +184,30 @@
     dau.append(a);
   }
 
-  const chayHet = () => { trangChu(); cauGoc(); nutQR(); nutTim(); };
+  // Nút chỉnh cỡ chữ góc dưới trái (nhớ trên máy). Bậc 0 = mặc định, mỗi bậc 10%
+  function nutCoChu() {
+    if (document.querySelector('.co-chu')) return;
+    const dat = n => {
+      n = Math.max(-2, Math.min(5, n));
+      try { localStorage.setItem('co-chu', n); } catch (e) {}
+      document.documentElement.style.setProperty('--co', 1 + n / 10);
+      return n;
+    };
+    let n = 0;
+    try { n = parseInt(localStorage.getItem('co-chu') || '0', 10) || 0; } catch (e) {}
+    const hop = document.createElement('div');
+    hop.className = 'co-chu';
+    hop.setAttribute('role', 'group');
+    hop.setAttribute('aria-label', 'Cỡ chữ');
+    hop.innerHTML = '<button type="button" data-d="-1" aria-label="Giảm cỡ chữ">A<sup>−</sup></button><button type="button" data-d="0" aria-label="Cỡ chữ mặc định" class="co-goc">Aa</button><button type="button" data-d="1" aria-label="Tăng cỡ chữ">A<sup>+</sup></button>';
+    hop.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const d = +b.dataset.d; n = dat(d === 0 ? 0 : n + d);
+    });
+    document.body.append(hop);
+  }
+
+  const chayHet = () => { nutCoChu(); trangChu(); cauGoc(); nutQR(); nutTim(); };
   if (window.document$) document$.subscribe(chayHet); else document.addEventListener('DOMContentLoaded', chayHet);
   // Nội dung được giải mã sau khi nhập mật khẩu: chạy lại khi phần bài thay đổi
   const theoDoi = new MutationObserver(chayHet);
