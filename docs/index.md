@@ -37,6 +37,9 @@ hide:
 <a class="the" href="chong-doc/xyanua-hydro-sulfid/" data-loc="cd dd"><span class="ten">Ngộ độc xyanua và hydro sulfid (H2S)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1684–1693</span></a>
 <a class="the" href="chong-doc/hydroxocobalamin/" data-loc="cd dd"><span class="ten">Hydroxocobalamin (vitamin B12a)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1694–1697</span></a>
 <a class="the" href="chong-doc/nitrit-natri-thiosulfat/" data-loc="cd dd"><span class="ten">Nitrit (amyl, natri) và natri thiosulfat</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1698–1702</span></a>
+<a class="the" href="chong-doc/ran-doc-bac-my/" data-loc="cd dd"><span class="ten">Rắn độc và thằn lằn độc bản địa Bắc Mỹ</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1617–1626</span></a>
+<a class="the" href="chong-doc/khang-noc-ran-bac-my/" data-loc="cd dd"><span class="ten">Kháng nọc rắn Bắc Mỹ</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1627–1632</span></a>
+<a class="the" href="chong-doc/ran-doc-ngoai-lai/" data-loc="cd dd"><span class="ten">Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)</span><span class="phu"><span class="bd bd-dd">chi tiết</span><span class="bd bd-cb">chờ duyệt</span></span><span class="nguon">Goldfrank's Toxicologic Emergencies, 11e (2019), tr. 1633–1638</span></a>
 </div>
 <p class="trong">Chưa có bài nào. Bài sẽ hiện ở đây khi tài liệu được tải lên Drive và dịch xong.</p>
 
@@ -44,6 +47,9 @@ hide:
 
 <ul class="moi">
 <!-- Mục mới: <li><a href="truyen-nhiem/ten-bai/">Tên bài</a> <small>· dd/mm/yyyy</small></li> -->
+<li><a href="chong-doc/ran-doc-bac-my/">Rắn độc và thằn lằn độc bản địa Bắc Mỹ</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/khang-noc-ran-bac-my/">Kháng nọc rắn Bắc Mỹ</a> <small>· 15/12/2026</small></li>
+<li><a href="chong-doc/ran-doc-ngoai-lai/">Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/xyanua-hydro-sulfid/">Ngộ độc xyanua và hydro sulfid (H2S)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/hydroxocobalamin/">Hydroxocobalamin (vitamin B12a)</a> <small>· 15/12/2026</small></li>
 <li><a href="chong-doc/nitrit-natri-thiosulfat/">Nitrit (amyl, natri) và natri thiosulfat</a> <small>· 15/12/2026</small></li>
