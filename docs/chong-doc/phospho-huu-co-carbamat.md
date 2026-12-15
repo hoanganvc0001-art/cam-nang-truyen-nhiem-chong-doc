@@ -262,10 +262,6 @@ Nguyên nhân tử vong chính là **suy hô hấp và thiếu oxy**: do tác d�
 Atropin đối kháng cạnh tranh ACh ở thụ thể muscarin, đảo ngược tăng tiết dịch, co đồng tử, co thắt phế quản, nôn, tiêu chảy, vã mồ hôi, tiểu không tự chủ; dùng **cùng lúc** với hồi sức <span class="tr">(tr. 1496)</span>.
 
 Người lớn và vị thành niên: liều nạp TM 1–3 mg (tuỳ mức độ); trẻ em bắt đầu 0,05 mg/kg đến tối đa liều người lớn. Cách kiểm soát nhanh nhất là gấp đôi liều mỗi 5 phút nếu đáp ứng với liều trước chưa đủ <span class="tr">(tr. 1496)</span>.
-{ .vi }
-
-"…give doubling doses every 5 minutes if the response… is inadequate."
-{ .goc }
 
 **Thử nghiệm ngẫu nhiên: liều gấp đôi so với bolus chuẩn** <span class="tr">(tr. 1496)</span>
 
@@ -285,10 +281,6 @@ Người lớn và vị thành niên: liều nạp TM 1–3 mg (tuỳ mức đ�
 - Nhưng bệnh nhân chết vì suy tim phổi, không phải vì da ướt hay co đồng tử: dùng **thông số tim phổi** chứ không dùng đồng tử hay mồ hôi để chỉnh liều
 
 Liều atropin nhằm đảo ngược tăng tiết và co thắt phế quản, bảo đảm huyết áp và nhịp tim đủ tưới máu mô (ví dụ HA tâm thu > 90 mm Hg và nhịp tim > 80 lần/phút) <span class="tr">(tr. 1496)</span>.
-{ .vi }
-
-"…systolic blood pressure >90 mm Hg and heart rate >80 beats/min."
-{ .goc }
 
 **Duy trì** <span class="tr">(tr. 1496)</span>:
 

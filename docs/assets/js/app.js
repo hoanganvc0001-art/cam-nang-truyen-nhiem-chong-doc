@@ -113,20 +113,6 @@
     chay();
   }
 
-  function cauGoc() {
-    const nd = document.querySelector('.md-content__inner');
-    if (!nd || !nd.querySelector('.goc') || nd.querySelector('.nut-goc')) return;
-    const b = document.createElement('button');
-    b.className = 'md-button nut-goc';
-    b.type = 'button';
-    b.textContent = 'Hiện câu gốc tiếng Anh';
-    b.addEventListener('click', () => {
-      const on = document.body.classList.toggle('hien-goc');
-      b.textContent = on ? 'Ẩn câu gốc tiếng Anh' : 'Hiện câu gốc tiếng Anh';
-    });
-    const h1 = nd.querySelector('h1');
-    if (h1) h1.after(b); else nd.prepend(b);
-  }
 
 
   // Nút "Mã QR / PDF": đưa lên cùng dòng tên bài, bấm mở thẻ QR
@@ -248,7 +234,7 @@
     document.body.append(nut, bang);
   }
 
-  const chayHet = () => { nutCoChu(); mucLuc(); trangChu(); cauGoc(); nutQR(); nutTim(); };
+  const chayHet = () => { nutCoChu(); mucLuc(); trangChu(); nutQR(); nutTim(); };
   if (window.document$) document$.subscribe(chayHet); else document.addEventListener('DOMContentLoaded', chayHet);
   // Nội dung được giải mã sau khi nhập mật khẩu: chạy lại khi phần bài thay đổi
   const theoDoi = new MutationObserver(chayHet);

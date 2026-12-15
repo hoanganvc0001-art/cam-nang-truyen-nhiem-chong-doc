@@ -111,10 +111,6 @@ Thận chỉ chiếm khoảng 55% tổng độ thanh thải ethylen glycol khi d
 <span class="tr">(tr. 1437)</span>
 
 Nạp 15 mg/kg TM, 12 giờ sau dùng 10 mg/kg mỗi 12 giờ × 4 liều <span class="tr">(tr. 1437)</span>.
-{ .vi }
-
-"…followed in 12 hours by 10 mg/kg every 12 hours for 4 doses."
-{ .goc }
 
 **Khi lọc máu** <span class="tr">(tr. 1437)</span>:
 
