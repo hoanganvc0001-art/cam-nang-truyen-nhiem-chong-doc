@@ -56,6 +56,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc xyanua và hydro sulfid (H2S)](chong-doc/xyanua-hydro-sulfid.md) | 1684–1693 |
 | [Hydroxocobalamin (vitamin B12a)](chong-doc/hydroxocobalamin.md) | 1694–1697 |
 | [Nitrit (amyl, natri) và natri thiosulfat](chong-doc/nitrit-natri-thiosulfat.md) | 1698–1702 |
+| [Methemoglobin máu, xanh methylen](chong-doc/methemoglobin-xanh-methylen.md) | 1703–1715 |
 
 ## Truyền nhiễm
 
