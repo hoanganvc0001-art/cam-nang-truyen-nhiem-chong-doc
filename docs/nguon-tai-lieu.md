@@ -49,6 +49,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Flumazenil](chong-doc/flumazenil.md) | 1094–1098 |
 | [Benzodiazepin (thuốc giải)](chong-doc/benzodiazepin-thuoc-giai.md) | 1135–1142 |
 | [Ngộ độc rượu ethanol, nhiễm toan ceton do rượu và thiamin](chong-doc/ethanol-thiamin.md) | 1143–1164 |
+| [Hội chứng cai rượu và phản ứng disulfiram](chong-doc/cai-ruou-disulfiram.md) | 1165–1177 |
 | [Ngộ độc asen (thạch tín)](chong-doc/asen.md) | 1237–1245 |
 | [Ngộ độc chì, thuốc thải độc chì (BAL, CaNa2EDTA, succimer)](chong-doc/chi.md) | 1292–1305 |
 | [Ngộ độc thuỷ ngân](chong-doc/thuy-ngan.md) | 1324–1330 |
