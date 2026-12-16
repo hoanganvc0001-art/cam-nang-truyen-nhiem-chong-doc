@@ -35,6 +35,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc clonidin và các thuốc hạ huyết áp khác](chong-doc/clonidin-thuoc-ha-ap-khac.md) | 959–965 |
 | [Ngộ độc digoxin và glycosid tim](chong-doc/digoxin-glycosid-tim.md) | 969–976 |
 | [Kháng thể Fab đặc hiệu digoxin](chong-doc/khang-the-fab-digoxin.md) | 977–984 |
+| [Ngộ độc theophyllin, cafein và thuốc chủ vận β2](chong-doc/theophyllin-cafein-chu-van-beta2.md) | 985–993 |
 | [Ngộ độc thuốc tê, nhũ tương lipid](chong-doc/thuoc-te-nhu-tuong-lipid.md) | 994–1008 |
 | [Ngộ độc thuốc chống loạn thần, hội chứng an thần kinh ác tính](chong-doc/thuoc-chong-loan-than.md) | 1032–1041 |
 | [Ngộ độc thuốc chống trầm cảm 3 vòng](chong-doc/chong-tram-cam-3-vong.md) | 1044–1053 |
