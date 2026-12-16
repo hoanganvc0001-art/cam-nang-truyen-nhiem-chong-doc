@@ -5,7 +5,7 @@
   <meta name="referrer" content="no-referrer">
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#042C53">
-  <script>try{var n=parseInt(localStorage.getItem('co-chu')||'0',10)||0;document.documentElement.style.setProperty('--co',1+n/10)}catch(e){}</script>
+  <script>document.documentElement.dataset.kieu='a b c';try{var n=parseInt(localStorage.getItem('co-chu')||'0',10)||0;document.documentElement.style.setProperty('--co',1+n/10)}catch(e){}</script>
   <link rel="apple-touch-icon" href="{{ 'assets/icons/icon-192.png' | url }}">
 {% endblock %}
 {% block content %}
@@ -13,6 +13,7 @@
   <div class="tc-dau">
     <img class="tc-logo" src="{{ 'assets/icons/icon-512.png' | url }}" alt="" width="112" height="112">
     <p class="tc-ten">Guideline</p>
+    <p class="tc-loi-chao">Cập nhật kiến thức Truyền nhiễm &amp; Chống độc</p>
   </div>
   {% endif %}
   {{ super() }}
