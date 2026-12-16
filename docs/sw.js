@@ -1,6 +1,6 @@
 // Offline: ưu tiên mạng cho mọi thứ (luôn lấy bản mới nhất), mất mạng thì dùng bản đã lưu.
 // Tăng C khi đổi CSS/JS để xoá bộ nhớ cũ trên máy người dùng.
-const C = 'camnang-v9';
+const C = 'camnang-v10';
 const CORE = ['./', './manifest.webmanifest', './assets/css/byt.css', './assets/js/app.js', './search/tim.json'];
 self.addEventListener('install', e => {
   // cache: 'reload' bỏ qua bộ nhớ HTTP của trình duyệt, tránh lưu lại bản JS/CSS cũ

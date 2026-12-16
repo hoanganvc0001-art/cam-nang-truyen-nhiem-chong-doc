@@ -234,7 +234,171 @@
     document.body.append(nut, bang);
   }
 
-  const chayHet = () => { nutCoChu(); mucLuc(); trangChu(); nutQR(); nutTim(); };
+
+  // ===================== Bản mới: trình bày bài dễ đọc =====================
+  const kieu = () => document.documentElement.dataset.kieu || '';
+  const laBai = () => !!document.querySelector('.md-content .nut-qr') && !document.querySelector('.tc-dau');
+
+  // Gom mỗi mục (h2 + nội dung tới h2 kế tiếp) vào <section class="khoi">
+  function gomKhoi() {
+    const nd = document.querySelector('.md-content__inner');
+    if (!nd || !laBai() || nd.querySelector('.khoi')) return;
+    const loai = t => /điều trị|thuốc giải|xử trí|liều/i.test(t) ? 'k-dieutri' : /chẩn đoán|xét nghiệm/i.test(t) ? 'k-chandoan' : /lâm sàng|biểu hiện/i.test(t) ? 'k-lamsang' : /lưu đồ/i.test(t) ? 'k-luudo' : '';
+    [...nd.querySelectorAll('h2')].filter(x => !x.closest('.nguon-bai, .admonition, details, .khoi')).forEach(h => {
+      const k = document.createElement('section');
+      k.className = 'khoi ' + loai(h.textContent);
+      const than = document.createElement('div'); than.className = 'than';
+      h.before(k); k.append(h, than);
+      let n = k.nextSibling;
+      while (n && !(n.tagName === 'H2') && !(n.classList && (n.classList.contains('nguon-bai') || n.classList.contains('bien-soan') || n.classList.contains('khoi')))) {
+        const sau = n.nextSibling; than.append(n); n = sau;
+      }
+    });
+  }
+
+  // "Nhãn: nội dung" ở đầu gạch đầu dòng -> tô đậm nhãn (chỉ đổi cách hiển thị)
+  function nhanDong() {
+    document.querySelectorAll('.md-content .md-typeset li').forEach(li => {
+      if (li.dataset.nhan) return; li.dataset.nhan = '1';
+      if (li.closest('.muc-luc, .ml-bang, .tc-moi, .nguon-bai')) return;
+      const t = li.firstChild;
+      if (li.firstElementChild && li.firstElementChild.tagName === 'STRONG' && li.firstChild === li.firstElementChild && /:\s*$/.test(li.firstElementChild.textContent)) {
+        li.firstElementChild.classList.add('nhan'); li.classList.add('co-nhan'); bocPhanSau(li); return;
+      }
+      if (!t || t.nodeType !== 3) return;
+      const m = t.textContent.match(/^([^:.;()]{2,42}):\s+/);
+      if (!m || /\d\s*$/.test(m[1])) return;
+      const s = document.createElement('span'); s.className = 'nhan'; s.textContent = m[1] + ':';
+      t.textContent = ' ' + t.textContent.slice(m[0].length);
+      li.insertBefore(s, t); li.classList.add('co-nhan'); bocPhanSau(li);
+    });
+  }
+  function bocPhanSau(li) { // phần sau nhãn vào một span (để xếp 2 cột ở kiểu C)
+    const s = document.createElement('span'); s.className = 'sau-nhan';
+    let n = li.firstChild.nextSibling;
+    while (n && !(n.tagName === 'UL' || n.tagName === 'OL')) { const k = n.nextSibling; s.append(n); n = k; }
+    li.firstChild.after(s);
+  }
+
+  // Số liệu có đơn vị (liều, nồng độ, thời gian) -> nổi bật
+  const DV = '(?:mg\\/kg(?:\\/(?:giờ|ngày))?|mcg\\/mL|µmol\\/L|mmol\\/L|mg\\/dL|mg\\/L|IU\\/L|mEq\\/L|g\\/ngày|mL\\/kg|mg|g|giờ|phút|ngày|%)';
+  const RE_SO = new RegExp('(?:[≥≤<>]\\s?)?\\d[\\d.,]*(?:\\s?[–-]\\s?\\d[\\d.,]*)?\\s?' + DV + '(?![\\wÀ-ỹ])', 'g');
+  function soLieu() {
+    document.querySelectorAll('.md-content .khoi li, .md-content .khoi p, .md-content .khoi td, .md-content .tomtat li').forEach(el => {
+      if (el.dataset.so) return; el.dataset.so = '1';
+      const di = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.tr, .so, a, code') ? 2 : 1 });
+      const ds = []; while (di.nextNode()) ds.push(di.currentNode);
+      ds.forEach(n => {
+        if (n.parentElement.closest('li, p, td') !== el) return;
+        const t = n.textContent; RE_SO.lastIndex = 0; if (!RE_SO.test(t)) return;
+        const f = document.createDocumentFragment(); let c = 0; RE_SO.lastIndex = 0; let m;
+        while ((m = RE_SO.exec(t))) { f.append(t.slice(c, m.index)); const s = document.createElement('span'); s.className = 'so'; s.textContent = m[0]; f.append(s); c = m.index + m[0].length; }
+        f.append(t.slice(c)); n.replaceWith(f);
+      });
+    });
+  }
+
+  // Bảng: ghi tên cột vào từng ô (để hiện dạng thẻ trên điện thoại)
+  function bangThe() {
+    if (!matchMedia('(max-width:45em)').matches) return;
+    document.querySelectorAll('.md-content table:not(.the-hoa)').forEach(b => {
+      const cot = [...b.querySelectorAll('thead th')].map(x => x.textContent.trim());
+      if (!cot.length) return;
+      b.classList.add('the-hoa');
+      b.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((td, i) => td.dataset.cot = i ? (cot[i] || '') : ''));
+    });
+  }
+
+  // Kiểu C: mục gập/mở + thanh chip các mục dính đầu trang
+  function gapMo() {
+    const nd = document.querySelector('.md-content__inner');
+    if (!nd || nd.querySelector('.chip-muc')) return;
+    const khoi = [...nd.querySelectorAll('.khoi')];
+    if (!khoi.length) return;
+    const thanh = document.createElement('nav'); thanh.className = 'chip-muc'; thanh.setAttribute('aria-label', 'Các mục');
+    khoi.forEach((k, i) => {
+      const h = k.querySelector('h2');
+      const ten = [...h.childNodes].filter(n => !(n.classList && n.classList.contains('headerlink'))).map(n => n.textContent).join('').trim();
+      const dem = k.querySelectorAll('.than li, .than tr').length;
+      const sp = document.createElement('span'); sp.className = 'dem-y'; sp.textContent = dem ? dem + ' ý' : ''; h.append(sp);
+      h.addEventListener('click', e => { if (e.target.closest('.headerlink')) return; k.classList.toggle('mo'); });
+      const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = ten.replace(/\s*\(.*\)$/, '');
+      a.addEventListener('click', e => { e.preventDefault(); k.classList.add('mo'); h.scrollIntoView({ behavior: 'smooth' }); });
+      thanh.append(a);
+    });
+    (nd.querySelector('.admonition.tomtat') || nd.querySelector('h1')).after(thanh);
+    if (location.hash) { const t = nd.querySelector(location.hash.replace(/^#(.*)$/, (m, x) => '#' + CSS.escape(decodeURIComponent(x)))); const k = t && t.closest('.khoi'); if (k) k.classList.add('mo'); }
+    // Nút ẩn/hiện số trang
+    if (!document.querySelector('.nut-trang')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'nut-trang';
+      const capNhat = () => b.textContent = document.documentElement.classList.contains('an-trang') ? 'Hiện số trang' : 'Ẩn số trang';
+      try { if (localStorage.getItem('an-trang') !== '0') document.documentElement.classList.add('an-trang'); } catch (e) {}
+      capNhat();
+      b.addEventListener('click', () => { const an = document.documentElement.classList.toggle('an-trang'); try { localStorage.setItem('an-trang', an ? '1' : '0'); } catch (e) {} capNhat(); });
+      document.body.append(b);
+    }
+  }
+
+  // Thanh tiến độ đọc + thanh công cụ dưới (điện thoại)
+  function thanhCongCu() {
+    if (!laBai()) { document.querySelectorAll('.tien-do, .nut-trang').forEach(x => x.remove()); return; }
+    if (!document.querySelector('.tien-do')) {
+      const t = document.createElement('div'); t.className = 'tien-do'; document.body.append(t);
+      const cap = () => { const h = document.documentElement; t.style.width = Math.min(100, 100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; };
+      addEventListener('scroll', cap, { passive: true }); cap();
+    }
+    if (matchMedia('(max-width:45em)').matches && !document.querySelector('.thanh-duoi')) {
+      const d = document.createElement('div'); d.className = 'thanh-duoi';
+      const len = document.createElement('button'); len.type = 'button'; len.className = 'nut-len'; len.setAttribute('aria-label', 'Lên đầu bài'); len.textContent = '↑';
+      len.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+      d.append(...[document.querySelector('.co-chu'), document.querySelector('.nut-trang'), document.querySelector('.nut-ml'), len].filter(Boolean));
+      document.body.append(d);
+    }
+  }
+
+  // Ghi nhớ bài đã đọc (trên máy) cho mục "Đọc gần đây" ở trang chủ
+  function ghiDaDoc() {
+    if (!laBai()) return;
+    const h1 = document.querySelector('.md-content h1');
+    const ten = h1 ? [...h1.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() : document.title;
+    const u = new URL(location.pathname, location.origin).pathname.replace(gocSite().pathname, '');
+    try {
+      const ds = JSON.parse(localStorage.getItem('da-doc') || '[]').filter(x => x.u !== u);
+      ds.unshift({ u, t: ten }); localStorage.setItem('da-doc', JSON.stringify(ds.slice(0, 4)));
+    } catch (e) {}
+  }
+
+  function trangChuMoi() {
+    const moi = document.querySelector('.tc-moi');
+    if (!moi || moi.dataset.san) return; moi.dataset.san = '1';
+    moi.querySelectorAll('.tc-goi-y button').forEach(b => b.addEventListener('click', () => {
+      const o = document.getElementById('tim-o'); if (!o) return;
+      o.value = b.dataset.q; o.dispatchEvent(new Event('input')); o.focus();
+    }));
+    let ds = []; try { ds = JSON.parse(localStorage.getItem('da-doc') || '[]'); } catch (e) {}
+    const k = moi.querySelector('.tc-gan-day');
+    if (k && ds.length) {
+      k.querySelector('ol').innerHTML = ds.map(x => {
+        const m = MUC.find(y => x.u.startsWith(y[0])) || ['', 'Khác', 'khac'];
+        return '<li><a class="tc-bai tc-' + m[2] + '" href="' + esc(new URL(x.u, gocSite()).href) + '"><span class="tc-bai-ten">' + esc(x.t) + '</span><span class="tc-phu"><span class="tc-nhan">' + m[1] + '</span>đọc tiếp</span></a></li>';
+      }).join('');
+      k.hidden = false;
+    }
+  }
+
+  function trinhBay() {
+    const k = kieu();
+    if (laBai()) {
+      if (k) { gomKhoi(); nhanDong(); bangThe(); }
+      if (k === 'b') soLieu();
+      if (k === 'c') gapMo();
+      ghiDaDoc();
+    }
+    thanhCongCu();
+    trangChuMoi();
+  }
+
+  const chayHet = () => { nutCoChu(); mucLuc(); trangChu(); nutQR(); nutTim(); trinhBay(); };
   if (window.document$) document$.subscribe(chayHet); else document.addEventListener('DOMContentLoaded', chayHet);
   // Nội dung được giải mã sau khi nhập mật khẩu: chạy lại khi phần bài thay đổi
   const theoDoi = new MutationObserver(chayHet);
