@@ -12,6 +12,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 |---|---|
 | [Ngộ độc paracetamol (acetaminophen)](chong-doc/paracetamol.md) | 472–491 |
 | [N-acetylcystein (NAC)](chong-doc/n-acetylcystein.md) | 492–500 |
+| [Ngộ độc colchicin, podophyllin, alkaloid dừa cạn (vincristin, vinblastin)](chong-doc/colchicin-podophyllin-vinca.md) | 501–507 |
 | [Ngộ độc thuốc chống viêm không steroid (NSAID)](chong-doc/nsaid.md) | 511–516 |
 | [Ngộ độc opioid](chong-doc/opioid.md) | 519–537 |
 | [Thuốc đối kháng opioid (naloxon, naltrexon)](chong-doc/naloxon.md) | 538–544 |
