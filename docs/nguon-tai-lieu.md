@@ -31,6 +31,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc thuốc tê, nhũ tương lipid](chong-doc/thuoc-te-nhu-tuong-lipid.md) | 994–1008 |
 | [Ngộ độc thuốc chống loạn thần, hội chứng an thần kinh ác tính](chong-doc/thuoc-chong-loan-than.md) | 1032–1041 |
 | [Ngộ độc thuốc chống trầm cảm 3 vòng](chong-doc/chong-tram-cam-3-vong.md) | 1044–1053 |
+| [Ngộ độc thuốc chống trầm cảm SSRI và nhóm mới, hội chứng serotonin](chong-doc/ssri-hoi-chung-serotonin.md) | 1054–1061 |
 | [Ngộ độc lithi](chong-doc/lithi.md) | 1065–1071 |
 | [Ngộ độc thuốc an thần gây ngủ](chong-doc/an-than-gay-ngu.md) | 1084–1093 |
 | [Flumazenil](chong-doc/flumazenil.md) | 1094–1098 |
