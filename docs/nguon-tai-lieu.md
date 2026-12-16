@@ -39,6 +39,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Kháng thể Fab đặc hiệu digoxin](chong-doc/khang-the-fab-digoxin.md) | 977–984 |
 | [Ngộ độc theophyllin, cafein và thuốc chủ vận β2](chong-doc/theophyllin-cafein-chu-van-beta2.md) | 985–993 |
 | [Ngộ độc thuốc tê, nhũ tương lipid](chong-doc/thuoc-te-nhu-tuong-lipid.md) | 994–1008 |
+| [Thuốc mê đường hô hấp và nitơ oxit](chong-doc/thuoc-me-ho-hap-nitro-oxit.md) | 1011–1017 |
 | [Thuốc giãn cơ, tăng thân nhiệt ác tính và dantrolen](chong-doc/thuoc-gian-co-dantrolen.md) | 1018–1031 |
 | [Ngộ độc thuốc chống loạn thần, hội chứng an thần kinh ác tính](chong-doc/thuoc-chong-loan-than.md) | 1032–1041 |
 | [Ngộ độc thuốc chống trầm cảm 3 vòng](chong-doc/chong-tram-cam-3-vong.md) | 1044–1053 |
