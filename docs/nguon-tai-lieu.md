@@ -23,6 +23,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc thuốc chống động kinh](chong-doc/thuoc-chong-dong-kinh.md) | 719–728 |
 | [Ngộ độc kháng histamin, thuốc chống sung huyết mũi, physostigmin](chong-doc/khang-histamin-physostigmin.md) | 738–757 |
 | [Ngộ độc thuốc chống lao (isoniazid), pyridoxin](chong-doc/thuoc-chong-lao-pyridoxin.md) | 850–864 |
+| [Ngộ độc thuốc chống loạn nhịp, magie sulfat](chong-doc/thuoc-chong-loan-nhip-magie.md) | 865–880 |
 | [Ngộ độc thuốc chống đông, vitamin K1](chong-doc/thuoc-chong-dong-vitamin-k.md) | 885–917 |
 | [Ngộ độc thuốc chẹn beta](chong-doc/chen-beta.md) | 924–940 |
 | [Glucagon](chong-doc/glucagon.md) | 941–944 |
