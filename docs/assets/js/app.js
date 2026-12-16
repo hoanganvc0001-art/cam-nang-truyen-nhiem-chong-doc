@@ -237,6 +237,7 @@
 
   // ===================== Bản mới: trình bày bài dễ đọc =====================
   const kieu = () => document.documentElement.dataset.kieu || '';
+  const co = x => kieu().split(/\s+/).includes(x);
   const laBai = () => !!document.querySelector('.md-content .nut-qr') && !document.querySelector('.tc-dau');
 
   // Gom mỗi mục (h2 + nội dung tới h2 kế tiếp) vào <section class="khoi">
@@ -316,7 +317,9 @@
     const khoi = [...nd.querySelectorAll('.khoi')];
     if (!khoi.length) return;
     const thanh = document.createElement('nav'); thanh.className = 'chip-muc'; thanh.setAttribute('aria-label', 'Các mục');
+    const moSan = co('a') || co('b');
     khoi.forEach((k, i) => {
+      if (moSan) k.classList.add('mo');
       const h = k.querySelector('h2');
       const ten = [...h.childNodes].filter(n => !(n.classList && n.classList.contains('headerlink'))).map(n => n.textContent).join('').trim();
       const dem = k.querySelectorAll('.than li, .than tr').length;
@@ -332,7 +335,7 @@
     if (!document.querySelector('.nut-trang')) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'nut-trang';
       const capNhat = () => b.textContent = document.documentElement.classList.contains('an-trang') ? 'Hiện số trang' : 'Ẩn số trang';
-      try { if (localStorage.getItem('an-trang') !== '0') document.documentElement.classList.add('an-trang'); } catch (e) {}
+      try { if (localStorage.getItem('an-trang') === '1') document.documentElement.classList.add('an-trang'); } catch (e) {}
       capNhat();
       b.addEventListener('click', () => { const an = document.documentElement.classList.toggle('an-trang'); try { localStorage.setItem('an-trang', an ? '1' : '0'); } catch (e) {} capNhat(); });
       document.body.append(b);
@@ -390,8 +393,8 @@
     const k = kieu();
     if (laBai()) {
       if (k) { gomKhoi(); nhanDong(); bangThe(); }
-      if (k === 'b') soLieu();
-      if (k === 'c') gapMo();
+      if (co('b')) soLieu();
+      if (co('c')) gapMo();
       ghiDaDoc();
     }
     thanhCongCu();
