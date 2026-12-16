@@ -58,6 +58,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc thali, thuốc giải xanh Phổ (Prussian blue)](chong-doc/thali-xanh-pho.md) | 1350–1360 |
 | [Ngộ độc chất ăn mòn (acid, kiềm)](chong-doc/chat-an-mon.md) | 1388–1395 |
 | [Ngộ độc acid hydrofluoric (HF) và fluorid, thuốc giải canxi](chong-doc/acid-hydrofluoric-canxi.md) | 1397–1408 |
+| [Ngộ độc hydrocarbon (dầu hoả, xăng, dung môi)](chong-doc/hydrocarbon.md) | 1409–1417 |
 | [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
 | [Fomepizol (4-methylpyrazol)](chong-doc/fomepizol.md) | 1435–1439 |
 | [Ethanol làm thuốc giải độc](chong-doc/ethanol-giai-doc.md) | 1440–1443 |
