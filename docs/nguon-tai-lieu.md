@@ -41,6 +41,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc asen (thạch tín)](chong-doc/asen.md) | 1237–1245 |
 | [Ngộ độc chì, thuốc thải độc chì (BAL, CaNa2EDTA, succimer)](chong-doc/chi.md) | 1292–1305 |
 | [Ngộ độc thuỷ ngân](chong-doc/thuy-ngan.md) | 1324–1330 |
+| [Ngộ độc thali, thuốc giải xanh Phổ (Prussian blue)](chong-doc/thali-xanh-pho.md) | 1350–1360 |
 | [Ngộ độc chất ăn mòn (acid, kiềm)](chong-doc/chat-an-mon.md) | 1388–1395 |
 | [Ngộ độc acid hydrofluoric (HF) và fluorid, thuốc giải canxi](chong-doc/acid-hydrofluoric-canxi.md) | 1397–1408 |
 | [Ngộ độc rượu độc: methanol, ethylen glycol, isopropanol](chong-doc/ruou-doc.md) | 1420–1434 |
