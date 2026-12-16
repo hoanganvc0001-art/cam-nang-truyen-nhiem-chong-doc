@@ -27,6 +27,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Insulin liều cao](chong-doc/insulin-lieu-cao.md) | 953–958 |
 | [Ngộ độc digoxin và glycosid tim](chong-doc/digoxin-glycosid-tim.md) | 969–976 |
 | [Kháng thể Fab đặc hiệu digoxin](chong-doc/khang-the-fab-digoxin.md) | 977–984 |
+| [Ngộ độc thuốc tê, nhũ tương lipid](chong-doc/thuoc-te-nhu-tuong-lipid.md) | 994–1008 |
 | [Ngộ độc thuốc chống loạn thần, hội chứng an thần kinh ác tính](chong-doc/thuoc-chong-loan-than.md) | 1032–1041 |
 | [Ngộ độc thuốc chống trầm cảm 3 vòng](chong-doc/chong-tram-cam-3-vong.md) | 1044–1053 |
 | [Ngộ độc lithi](chong-doc/lithi.md) | 1065–1071 |
