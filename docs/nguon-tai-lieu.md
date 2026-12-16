@@ -25,6 +25,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc kháng histamin, thuốc chống sung huyết mũi, physostigmin](chong-doc/khang-histamin-physostigmin.md) | 738–757 |
 | [Ngộ độc methotrexat, 5-FU, capecitabin; leucovorin, glucarpidase](chong-doc/methotrexat-5fu-leucovorin.md) | 767–786 |
 | [Ngộ độc hormon tuyến giáp và thuốc kháng giáp](chong-doc/hormon-giap-khang-giap.md) | 812–820 |
+| [Độc tính kháng sinh, kháng nấm, kháng virus](chong-doc/khang-sinh-khang-nam-khang-virus.md) | 821–835 |
 | [Ngộ độc thuốc sốt rét (quinin, cloroquin, primaquin, dapson)](chong-doc/thuoc-sot-ret.md) | 836–847 |
 | [Ngộ độc thuốc chống lao (isoniazid), pyridoxin](chong-doc/thuoc-chong-lao-pyridoxin.md) | 850–864 |
 | [Ngộ độc thuốc chống loạn nhịp, magie sulfat](chong-doc/thuoc-chong-loan-nhip-magie.md) | 865–880 |
