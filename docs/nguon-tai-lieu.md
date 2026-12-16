@@ -19,6 +19,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc sắt và deferoxamin](chong-doc/sat-deferoxamin.md) | 669–680 |
 | [Ngộ độc thuốc điều trị đái tháo đường, octreotid](chong-doc/thuoc-ha-duong-huyet.md) | 694–716 |
 | [Ngộ độc thuốc chống động kinh](chong-doc/thuoc-chong-dong-kinh.md) | 719–728 |
+| [Ngộ độc thuốc chống lao (isoniazid), pyridoxin](chong-doc/thuoc-chong-lao-pyridoxin.md) | 850–864 |
 | [Ngộ độc thuốc chống đông, vitamin K1](chong-doc/thuoc-chong-dong-vitamin-k.md) | 885–917 |
 | [Ngộ độc thuốc chẹn beta](chong-doc/chen-beta.md) | 924–940 |
 | [Glucagon](chong-doc/glucagon.md) | 941–944 |
