@@ -47,6 +47,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Ngộ độc lithi](chong-doc/lithi.md) | 1065–1071 |
 | [Ngộ độc thuốc an thần gây ngủ](chong-doc/an-than-gay-ngu.md) | 1084–1093 |
 | [Flumazenil](chong-doc/flumazenil.md) | 1094–1098 |
+| [Ngộ độc amphetamin (ma tuý đá, thuốc lắc)](chong-doc/amphetamin.md) | 1099–1107 |
 | [Ngộ độc cocain](chong-doc/cocain.md) | 1124–1130 |
 | [Benzodiazepin (thuốc giải)](chong-doc/benzodiazepin-thuoc-giai.md) | 1135–1142 |
 | [Ngộ độc rượu ethanol, nhiễm toan ceton do rượu và thiamin](chong-doc/ethanol-thiamin.md) | 1143–1164 |
