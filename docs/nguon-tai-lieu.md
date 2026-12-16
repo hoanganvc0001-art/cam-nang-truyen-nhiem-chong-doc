@@ -47,6 +47,7 @@ Nelson LS, Howland MA, Lewin NA, Smith SW, Goldfrank LR, Hoffman RS. *Goldfrank'
 | [Pralidoxim (2-PAM)](chong-doc/pralidoxim.md) | 1508–1513 |
 | [Ngộ độc thuốc trừ sâu clo hữu cơ và pyrethroid](chong-doc/clo-huu-co-pyrethroid.md) | 1514–1522 |
 | [Ngộ độc thuốc diệt chuột: fluoroacetat, strychnin, phospho trắng](chong-doc/thuoc-diet-chuot.md) | 1528–1538 |
+| [Ngộ độc nấm](chong-doc/nam-doc.md) | 1581–1594 |
 | [Rắn độc và thằn lằn độc bản địa Bắc Mỹ](chong-doc/ran-doc-bac-my.md) | 1617–1626 |
 | [Kháng nọc rắn Bắc Mỹ](chong-doc/khang-noc-ran-bac-my.md) | 1627–1632 |
 | [Rắn độc ngoại lai (rắn hổ, rắn lục cựu thế giới)](chong-doc/ran-doc-ngoai-lai.md) | 1633–1638 |
